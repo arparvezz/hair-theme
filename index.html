@@ -36,11 +36,19 @@
     </button>
 
     <!-- LOGO: replace the <span> with <img src="assets/images/logo.png" alt="Brand name" width="82" height="22"> -->
-    <a class="header__logo" href="#" aria-label="Home"><span>LOGO</span></a>
+    <a class="header__logo" href="index.html" aria-label="Home"><span>LOGO</span></a>
 
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul class="nav__list">
-        <li><a href="#">Hair Extensions</a></li>
+        <li class="nav__item">
+          <a href="collection.html">Hair Extensions</a>
+          <ul class="nav__sub">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="collection.html">Seamless Collection</a></li>
+            <li><a href="product.html">20&quot; Seamless Off Black Clip-Ins</a></li>
+            <li><a href="cart.html">My Bag</a></li>
+          </ul>
+        </li>
         <li><a href="#">Accessories &amp; Haircare</a></li>
         <li><a href="#">Help Me Choose</a></li>
         <li><a href="#">Community</a></li>
@@ -50,23 +58,17 @@
     </nav>
 
     <div class="header__icons">
-      <button class="icon-btn" type="button" data-search-toggle aria-label="Search" aria-expanded="false" aria-controls="search-panel">
+      <button class="icon-btn" type="button" data-search-toggle aria-label="Search" aria-haspopup="dialog">
         <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.2" cy="7.2" r="5.4"/><path d="m11.2 11.2 5.3 5.3"/></svg>
       </button>
       <a class="icon-btn" href="#" aria-label="Account">
         <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="5.8" r="4"/><path d="M1.8 17c0-4.3 2.9-7.2 7.2-7.2s7.2 2.9 7.2 7.2"/></svg>
       </a>
-      <a class="icon-btn" href="#" aria-label="Shopping bag, 0 items">
+      <button class="icon-btn" type="button" data-bag-open aria-label="Shopping bag, 0 items" aria-haspopup="dialog">
         <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1.7 5.2h14.6v11.1H1.7zM5.7 5.2C5.7 2.8 7 1.5 9 1.5s3.3 1.3 3.3 3.7"/></svg>
         <span class="bag-count" data-bag-count>0</span>
-      </a>
+      </button>
     </div>
-
-    <form class="search-panel" id="search-panel" role="search" action="#" hidden>
-      <label class="visually-hidden" for="search-input">Search products</label>
-      <input id="search-input" type="search" name="q" placeholder="Search" autocomplete="off">
-      <button type="submit">Search</button>
-    </form>
   </header>
 
   <main id="main">
@@ -224,13 +226,13 @@
               <div class="video-card__media">
                 <img src="assets/images/video-1.webp" width="464" height="824" alt="Long honey blonde waves seen from behind" loading="lazy">
               </div>
-              <div class="video-card__product">
+              <div class="video-card__product" data-item>
                 <img src="assets/images/thumb-honey.webp" width="88" height="88" alt="" loading="lazy">
                 <div>
                   <h3><a href="#">20&quot; Seamless Honey Balayage Clip-Ins (180g)</a></h3>
                   <p>$360.00</p>
                 </div>
-                <button type="button" aria-label="Add to bag: 20&quot; Seamless Honey Balayage Clip-Ins (180g)">+</button>
+                <button type="button" data-add aria-label="Add to bag: 20&quot; Seamless Honey Balayage Clip-Ins (180g)">+</button>
               </div>
             </article>
             <article class="swiper-slide video-card">
@@ -238,13 +240,13 @@
                 <img src="assets/images/video-2.webp" width="464" height="824" alt="Dark brown layered hair seen from behind" loading="lazy">
                 <p class="video-card__caption">A new hair color without the commitment</p>
               </div>
-              <div class="video-card__product">
+              <div class="video-card__product" data-item>
                 <img src="assets/images/thumb-brown.webp" width="88" height="88" alt="" loading="lazy">
                 <div>
                   <h3><a href="#">16&quot; Seamless Dark Brown Balayage Clip-Ins (160g)</a></h3>
                   <p>$305.00</p>
                 </div>
-                <button type="button" aria-label="Add to bag: 16&quot; Seamless Dark Brown Balayage Clip-Ins (160g)">+</button>
+                <button type="button" data-add aria-label="Add to bag: 16&quot; Seamless Dark Brown Balayage Clip-Ins (160g)">+</button>
               </div>
             </article>
             <article class="swiper-slide video-card">
@@ -252,13 +254,13 @@
                 <img src="assets/images/video-3.webp" width="464" height="824" alt="Copper curls seen from behind" loading="lazy">
                 <p class="video-card__caption"><b>Heatless Curls 101</b>your beginner tutorial</p>
               </div>
-              <div class="video-card__product">
+              <div class="video-card__product" data-item>
                 <img src="assets/images/thumb-curler.webp" width="88" height="88" alt="" loading="lazy">
                 <div>
                   <h3><a href="#">Heatless Custom Curler Set</a></h3>
                   <p>$45.00</p>
                 </div>
-                <button type="button" aria-label="Add to bag: Heatless Custom Curler Set">+</button>
+                <button type="button" data-add aria-label="Add to bag: Heatless Custom Curler Set">+</button>
               </div>
             </article>
             <article class="swiper-slide video-card">
@@ -266,26 +268,26 @@
                 <img src="assets/images/video-4.webp" width="464" height="824" alt="Straight black hair seen from behind" loading="lazy">
                 <p class="video-card__caption">How to apply <em>Effortless Tape-Ins</em> at home</p>
               </div>
-              <div class="video-card__product">
+              <div class="video-card__product" data-item>
                 <img src="assets/images/thumb-black.webp" width="88" height="88" alt="" loading="lazy">
                 <div>
                   <h3><a href="#">22&quot; Effortless Tape-Ins Off Black (50g)</a></h3>
                   <p>$210.00</p>
                 </div>
-                <button type="button" aria-label="Add to bag: 22&quot; Effortless Tape-Ins Off Black (50g)">+</button>
+                <button type="button" data-add aria-label="Add to bag: 22&quot; Effortless Tape-Ins Off Black (50g)">+</button>
               </div>
             </article>
             <article class="swiper-slide video-card">
               <div class="video-card__media">
                 <img src="assets/images/video-5.webp" width="464" height="824" alt="Blonde curls seen from behind" loading="lazy">
               </div>
-              <div class="video-card__product">
+              <div class="video-card__product" data-item>
                 <img src="assets/images/thumb-curler.webp" width="88" height="88" alt="" loading="lazy">
                 <div>
                   <h3><a href="#">Heatless Custom Curler Set</a></h3>
                   <p>$45.00</p>
                 </div>
-                <button type="button" aria-label="Add to bag: Heatless Custom Curler Set">+</button>
+                <button type="button" data-add aria-label="Add to bag: Heatless Custom Curler Set">+</button>
               </div>
             </article>
             <article class="swiper-slide video-card">
@@ -293,39 +295,39 @@
                 <img src="assets/images/video-6.webp" width="464" height="824" alt="Long brown waves seen from behind" loading="lazy">
                 <p class="video-card__caption">Your video caption goes here</p>
               </div>
-              <div class="video-card__product">
+              <div class="video-card__product" data-item>
                 <img src="assets/images/thumb-curler.webp" width="88" height="88" alt="" loading="lazy">
                 <div>
                   <h3><a href="#">Heatless Custom Curler Set</a></h3>
                   <p>$45.00</p>
                 </div>
-                <button type="button" aria-label="Add to bag: Heatless Custom Curler Set">+</button>
+                <button type="button" data-add aria-label="Add to bag: Heatless Custom Curler Set">+</button>
               </div>
             </article>
             <article class="swiper-slide video-card">
               <div class="video-card__media">
                 <img src="assets/images/video-7.webp" width="464" height="824" alt="Auburn hair seen from behind" loading="lazy">
               </div>
-              <div class="video-card__product">
+              <div class="video-card__product" data-item>
                 <img src="assets/images/thumb-red.webp" width="88" height="88" alt="" loading="lazy">
                 <div>
                   <h3><a href="#">22&quot; Effortless Tape-Ins Natural Red (50g)</a></h3>
                   <p>$210.00</p>
                 </div>
-                <button type="button" aria-label="Add to bag: 22&quot; Effortless Tape-Ins Natural Red (50g)">+</button>
+                <button type="button" data-add aria-label="Add to bag: 22&quot; Effortless Tape-Ins Natural Red (50g)">+</button>
               </div>
             </article>
             <article class="swiper-slide video-card">
               <div class="video-card__media">
                 <img src="assets/images/video-8.webp" width="464" height="824" alt="Extra long black hair seen from behind" loading="lazy">
               </div>
-              <div class="video-card__product">
+              <div class="video-card__product" data-item>
                 <img src="assets/images/thumb-black.webp" width="88" height="88" alt="" loading="lazy">
                 <div>
                   <h3><a href="#">24&quot; Seamless Off Black Clip-Ins (240g)</a></h3>
                   <p>$500.00</p>
                 </div>
-                <button type="button" aria-label="Add to bag: 24&quot; Seamless Off Black Clip-Ins (240g)">+</button>
+                <button type="button" data-add aria-label="Add to bag: 24&quot; Seamless Off Black Clip-Ins (240g)">+</button>
               </div>
             </article>
           </div>
@@ -657,6 +659,115 @@
     </div>
   </footer>
 
+  <!-- ========== SEARCH DRAWER ========== -->
+  <dialog class="drawer drawer--search" id="search-drawer" aria-label="Search">
+    <button class="drawer__close" type="button" data-close aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <!-- Sample search: opens collection.html?q=... and filters the products on that page -->
+    <form class="search" role="search" action="collection.html" method="get">
+      <button type="submit" aria-label="Search"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.2" cy="7.2" r="5.4"/><path d="m11.2 11.2 5.3 5.3"/></svg></button>
+      <label class="visually-hidden" for="search-input">Search products</label>
+      <input id="search-input" type="search" name="q" placeholder="Search Hair Extensions/Accessories" autocomplete="off" required>
+    </form>
+  </dialog>
+
+  <!-- ========== BAG DRAWER ========== -->
+  <dialog class="drawer drawer--bag" id="bag-drawer" aria-labelledby="bag-title">
+    <div class="bag__scroll">
+      <h2 id="bag-title">My Bag</h2>
+      <button class="drawer__close" type="button" data-close aria-label="Close bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <ul class="bag__items"></ul>
+      <p class="bag__empty">Your bag is empty. <a href="collection.html">Shop hair extensions</a></p>
+          <section class="bag__row" aria-labelledby="bag-row-1">
+            <h3 id="bag-row-1">You May Also Like</h3>
+            <div class="swiper bag__slider">
+              <div class="swiper-wrapper">
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-neutral-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Neutral Brown Clip-Ins (180g)</a></h4>
+                <p>$315.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Neutral Brown Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-dark-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Dark Brown Clip-Ins (180g)</a></h4>
+                <p>$315.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Dark Brown Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-bronde-balayage.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Bronde Balayage Clip-Ins (180g)</a></h4>
+                <p>$360.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Bronde Balayage Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-mocha-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Mocha Brown Clip-Ins (180g)</a></h4>
+                <p>$315.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Mocha Brown Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-cream-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Dimensional Cream Blonde Clip-Ins (180g)</a></h4>
+                <p>$360.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Dimensional Cream Blonde Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-chocolate-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Chocolate Brown Clip-Ins (180g)</a></h4>
+                <p>$315.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Chocolate Brown Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              </div>
+              <div class="swiper-scrollbar bag__scrollbar"></div>
+            </div>
+          </section>
+          <section class="bag__row" aria-labelledby="bag-row-2">
+            <h3 id="bag-row-2">Pairs With</h3>
+            <div class="swiper bag__slider">
+              <div class="swiper-wrapper">
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-bag.webp" width="340" height="450" alt="" loading="lazy"></a>
+                <h4><a href="product.html">Hair Extension Carrier</a></h4>
+                <p>$35.00</p>
+                <button type="button" data-add aria-label="Add to cart: Hair Extension Carrier">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-brush.webp" width="340" height="450" alt="" loading="lazy"></a>
+                <h4><a href="product.html">Detangling Brush</a></h4>
+                <p>$25.00</p>
+                <button type="button" data-add aria-label="Add to cart: Detangling Brush">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-ties.webp" width="340" height="450" alt="" loading="lazy"></a>
+                <h4><a href="product.html">Hair Ties, Set of 3</a></h4>
+                <p>$12.00</p>
+                <button type="button" data-add aria-label="Add to cart: Hair Ties, Set of 3">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-wood.webp" width="340" height="450" alt="" loading="lazy"></a>
+                <h4><a href="product.html">Wooden Brush</a></h4>
+                <p>$30.00</p>
+                <button type="button" data-add aria-label="Add to cart: Wooden Brush">Add To Cart</button>
+              </article>
+              </div>
+              <div class="swiper-scrollbar bag__scrollbar"></div>
+            </div>
+          </section>
+    </div>
+
+    <div class="bag__footer">
+      <!-- Optional paid extra. It is off until the customer turns it on; data-price is the cost in dollars. -->
+      <label class="protection">
+        <svg viewBox="0 0 50 56" aria-hidden="true"><path fill="#2a3349" d="M25 0 50 8v24c0 12-11 19-25 24C11 51 0 44 0 32V8z"/><path fill="none" stroke="#fff" stroke-width="5" d="m14 28 8 8 15-17"/></svg>
+        <span class="protection__copy"><strong>Shipping Protection</strong><span>Protection against loss, theft, or damage in transit.</span></span>
+        <span class="protection__side"><span>$6.20</span><input type="checkbox" role="switch" data-protection data-price="6.20" aria-label="Add shipping protection for $6.20"></span>
+      </label>
+      <a class="protection__terms" href="#">Terms and Conditions</a>
+      <p class="bag__total" role="status"><span>Subtotal</span> <span data-subtotal>$0.00</span></p>
+      <div class="bag__buttons"><a href="cart.html">View Bag</a><a href="#">Checkout</a></div>
+    </div>
+  </dialog>
+
   <!-- ========== FLOATING SIDE TAB ========== -->
   <a class="side-tab" href="#">Text a Hair Stylist</a>
 
@@ -669,6 +780,7 @@
   </aside>
 
   <script src="assets/vendor/swiper-bundle.min.js"></script>
+  <script src="assets/js/bag.js"></script>
   <script src="assets/js/script.js"></script>
 </body>
 </html>

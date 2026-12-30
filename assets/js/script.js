@@ -23,7 +23,7 @@
   var methodCards = document.querySelectorAll(".method-card");
   var pills = document.querySelectorAll(".methods__filters .pill");
 
-  if (window.Swiper) {
+  if (window.Swiper && document.querySelector(".methods__slider")) {
     methodSlider = new Swiper(".methods__slider", {
       slidesPerView: "auto", // card width and gap are set in style.css
       speed: reduceMotion ? 0 : 450,
@@ -58,7 +58,7 @@
   });
 
   /* ---------- Stats and bestsellers: swipe on phones, static on larger screens ---------- */
-  if (window.Swiper) {
+  if (window.Swiper && document.querySelector(".stats__slider")) {
     new Swiper(".stats__slider", {
       slidesPerView: "auto",
       speed: reduceMotion ? 0 : 400,
@@ -87,7 +87,7 @@
   });
 
   /* ---------- Video carousel ---------- */
-  if (window.Swiper) {
+  if (window.Swiper && document.querySelector(".videos__slider")) {
     new Swiper(".videos__slider", {
       slidesPerView: "auto",
       slidesPerGroup: 1,
@@ -102,22 +102,24 @@
   }
 
   var videos = document.querySelector(".videos");
-  var pauseButton = document.querySelector(".videos__pause");
 
-  function setPaused(paused) {
-    videos.classList.toggle("is-paused", paused);
-    pauseButton.setAttribute("aria-pressed", String(paused));
-    pauseButton.setAttribute("aria-label", paused ? "Play motion" : "Pause motion");
-    videos.querySelectorAll("video").forEach(function (video) {
-      if (paused) video.pause(); else video.play().catch(function () {});
+  if (videos) {
+    var pauseButton = videos.querySelector(".videos__pause");
+    var setPaused = function (paused) {
+      videos.classList.toggle("is-paused", paused);
+      pauseButton.setAttribute("aria-pressed", String(paused));
+      pauseButton.setAttribute("aria-label", paused ? "Play motion" : "Pause motion");
+      videos.querySelectorAll("video").forEach(function (video) {
+        if (paused) video.pause(); else video.play().catch(function () {});
+      });
+    };
+
+    if (reduceMotion) setPaused(true);
+
+    pauseButton.addEventListener("click", function () {
+      setPaused(!videos.classList.contains("is-paused"));
     });
   }
-
-  if (reduceMotion) setPaused(true);
-
-  pauseButton.addEventListener("click", function () {
-    setPaused(!videos.classList.contains("is-paused"));
-  });
 
   /* ---------- Tabs (shop by shade, press quotes) ---------- */
   document.querySelectorAll("[data-tabs]").forEach(function (list) {
@@ -194,27 +196,14 @@
   /* ---------- Corner offer ribbon (stays closed until the tab is closed) ---------- */
   var ribbon = document.querySelector("[data-offer-ribbon]");
 
-  try { ribbon.hidden = sessionStorage.getItem("offerClosed") === "1"; } catch (e) {}
+  if (ribbon) {
+    try { ribbon.hidden = sessionStorage.getItem("offerClosed") === "1"; } catch (e) {}
 
-  ribbon.querySelector(".offer-ribbon__close").addEventListener("click", function () {
-    ribbon.hidden = true;
-    try { sessionStorage.setItem("offerClosed", "1"); } catch (e) {}
-  });
-
-  /* ---------- Search panel ---------- */
-  var searchToggle = document.querySelector("[data-search-toggle]");
-  var searchPanel = document.getElementById("search-panel");
-
-  function setSearch(open) {
-    searchPanel.hidden = !open;
-    searchToggle.setAttribute("aria-expanded", String(open));
-    if (open) searchPanel.querySelector("input").focus();
+    ribbon.querySelector(".offer-ribbon__close").addEventListener("click", function () {
+      ribbon.hidden = true;
+      try { sessionStorage.setItem("offerClosed", "1"); } catch (e) {}
+    });
   }
-
-  searchToggle.addEventListener("click", function () {
-    setMenu(false);
-    setSearch(searchPanel.hidden);
-  });
 
   /* ---------- Mobile menu ---------- */
   var header = document.querySelector(".header");
@@ -229,7 +218,6 @@
   }
 
   menuToggle.addEventListener("click", function () {
-    setSearch(false);
     setMenu(!body.classList.contains("menu-open"));
   });
 
@@ -241,10 +229,9 @@
     if (event.matches) setMenu(false);
   });
 
-  /* ---------- Escape closes whatever is open ---------- */
+  /* ---------- Escape closes the menu ---------- */
   document.addEventListener("keydown", function (event) {
     if (event.key !== "Escape") return;
     if (body.classList.contains("menu-open")) { setMenu(false); menuToggle.focus(); }
-    if (!searchPanel.hidden) { setSearch(false); searchToggle.focus(); }
   });
 })();
