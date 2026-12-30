@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text A Stylist | Your Brand</title>
+  <meta name="description" content="Replace this with your own meta description.">
+
+  <link rel="stylesheet" href="assets/vendor/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/collection.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="stylist-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== ANNOUNCEMENT BAR (Swiper) ========== -->
+  <section class="announcement" aria-label="Announcements">
+    <button class="announcement__arrow announcement__arrow--prev" type="button" aria-label="Previous announcement">
+      <svg viewBox="0 0 8 14" aria-hidden="true"><path d="M7 1 1 7l6 6"/></svg>
+    </button>
+    <div class="swiper announcement__slider">
+      <div class="swiper-wrapper">
+        <p class="swiper-slide">Free Standard Shipping on Orders $225+</p>
+        <p class="swiper-slide">Save Up to 60% Off Select Styles</p>
+        <p class="swiper-slide">Your Third Announcement Here</p>
+      </div>
+    </div>
+    <button class="announcement__arrow announcement__arrow--next" type="button" aria-label="Next announcement">
+      <svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg>
+    </button>
+  </section>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <button class="icon-btn header__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- LOGO: replace the <span> with <img src="assets/images/logo.png" alt="Brand name" width="82" height="22"> -->
+    <a class="header__logo" href="index.html" aria-label="Home"><span>LOGO</span></a>
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul class="nav__list">
+        <li class="nav__item">
+          <a href="collection.html">Hair Extensions</a>
+          <button class="nav__more" type="button" aria-expanded="false" aria-controls="nav-sub-1" aria-label="Show links: Hair Extensions"></button>
+          <ul class="nav__sub" id="nav-sub-1">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="collection.html">Seamless Collection</a></li>
+            <li><a href="product.html">20&quot; Seamless Off Black Clip-Ins</a></li>
+            <li><a href="search.html?q=hair">Search</a></li>
+            <li><a href="cart.html">My Bag</a></li>
+          </ul>
+        </li>
+        <li><a href="#">Accessories &amp; Haircare</a></li>
+        <li class="nav__item">
+          <a href="hair-extensions-101.html">Help Me Choose</a>
+          <button class="nav__more" type="button" aria-expanded="false" aria-controls="nav-sub-2" aria-label="Show links: Help Me Choose"></button>
+          <ul class="nav__sub" id="nav-sub-2">
+            <li><a href="hair-extensions-101.html">Hair Extensions 101</a></li>
+            <li><a href="remy-clip-ins.html">Remy Clip-In Hair Extensions</a></li>
+            <li><a href="text-a-stylist.html">Text A Stylist</a></li>
+          </ul>
+        </li>
+        <li class="nav__item">
+          <a href="our-story.html">Community</a>
+          <button class="nav__more" type="button" aria-expanded="false" aria-controls="nav-sub-3" aria-label="Show links: Community"></button>
+          <ul class="nav__sub" id="nav-sub-3">
+            <li><a href="our-story.html">Our Story</a></li>
+            <li><a href="factory.html">Our Factory</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="return-policy.html">Exchange &amp; Return Policy</a></li>
+            <li><a href="payments-pricing.html">Payments &amp; Pricing</a></li>
+          </ul>
+        </li>
+        <li><a href="text-a-stylist.html">Text A Stylist</a></li>
+        <li><a href="#">Learning Center</a></li>
+      </ul>
+    </nav>
+
+    <div class="header__icons">
+      <button class="icon-btn" type="button" data-search-toggle aria-label="Search" aria-haspopup="dialog">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.2" cy="7.2" r="5.4"/><path d="m11.2 11.2 5.3 5.3"/></svg>
+      </button>
+      <a class="icon-btn" href="#" aria-label="Account">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="5.8" r="4"/><path d="M1.8 17c0-4.3 2.9-7.2 7.2-7.2s7.2 2.9 7.2 7.2"/></svg>
+      </a>
+      <button class="icon-btn" type="button" data-bag-open aria-label="Shopping bag, 0 items" aria-haspopup="dialog">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1.7 5.2h14.6v11.1H1.7zM5.7 5.2C5.7 2.8 7 1.5 9 1.5s3.3 1.3 3.3 3.7"/></svg>
+        <span class="bag-count" data-bag-count>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="con">
+    <!-- The "Text" buttons open the phone's message app. Replace +15555550100 with your number. -->
+    <section class="con-hero">
+      <img src="assets/images/stylist-hero.webp" width="1600" height="640" alt="Long blonde waves seen from behind, in a loft with a brick wall" fetchpriority="high">
+      <div>
+        <h1>Your Hair <em>Concierge</em></h1>
+        <p>A real stylist helps you find the match that looks most like your own hair.</p>
+        <a class="btn" href="sms:+15555550100">Text a stylist</a>
+      </div>
+    </section>
+
+    <!-- ========== OFFER FORM ==========
+         Set "action" to your email or SMS service. Offer and terms are samples. -->
+    <section class="con-offer" id="offer" aria-labelledby="offer-title">
+      <img src="assets/images/video-5.webp" width="464" height="824" alt="Blonde curls seen from behind">
+      <div class="con-offer__copy">
+        <h2 id="offer-title">Get $50 off your first order of $300+ when you sign up for e-mail and texts.*</h2>
+        <form class="signup" action="#" method="post" novalidate data-signup>
+          <label class="visually-hidden" for="of-name">First name</label>
+          <input id="of-name" name="first_name" type="text" placeholder="First name" autocomplete="given-name">
+          <label class="visually-hidden" for="of-email">E-mail address</label>
+          <div class="signup__field">
+            <input id="of-email" name="email" type="email" placeholder="E-mail address" autocomplete="email" required>
+          </div>
+          <div class="signup__phone">
+            <svg class="flag" viewBox="0 0 38 26" aria-hidden="true"><path fill="#fff" d="M0 0h38v26H0z"/><path stroke="#b22234" stroke-width="2" d="M0 1h38M0 5h38M0 9h38M0 13h38M0 17h38M0 21h38M0 25h38"/><path fill="#3c3b6e" d="M0 0h17v14H0z"/></svg>
+            <label class="visually-hidden" for="of-code">Country code</label>
+            <select id="of-code" name="country_code" autocomplete="tel-country-code"><option value="+1">US +1</option><option value="+44">UK +44</option><option value="+61">AU +61</option></select>
+            <label class="visually-hidden" for="of-phone">Phone number</label>
+            <input id="of-phone" name="phone" type="tel" placeholder="Phone Number" autocomplete="tel-national">
+          </div>
+          <button type="submit">Subscribe</button>
+          <p class="signup__status" role="status"></p>
+          <p class="signup__legal">By submitting this form you agree to receive marketing emails and texts from Your Brand. Replace this text with your own consent wording. See our <a href="#">Privacy Policy</a> &amp; <a href="#">Terms</a>. You can unsubscribe at any time.</p>
+          <p class="signup__note">*Sample terms: valid for 30 days on orders of $300 or more, not combinable with other offers.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========== HOW IT WORKS ========== The phones are drawn in HTML: change their text freely. -->
+    <section aria-labelledby="how-title">
+      <h2 class="con-title" id="how-title">How it Works</h2>
+      <ol class="con-steps">
+        <li>
+          <div class="phone-art" role="img" aria-label="Phone showing a hair quiz"><div class="phone" aria-hidden="true"><span class="phone__time">10:12</span><div class="phone__bar"><span>&lsaquo;&nbsp; Hair Type</span><span>&times;</span></div><div class="phone__progress"></div><div class="phone__quiz"><b>How thick is your hair?</b>Select one<span class="is-on">Thin</span><span>Medium</span><span>Thick</span><span>Not sure</span></div></div></div>
+          <h3>Step 1: <b>Take our quiz</b></h3>
+          <p>Answer a few short questions, so your stylist knows your hair and what you are looking for.</p>
+        </li>
+        <li>
+          <div class="phone-art" role="img" aria-label="Phone showing a chat with a stylist"><div class="phone" aria-hidden="true"><span class="phone__time">10:12</span><div class="phone__who"><i></i>Stylist</div><div class="phone__say">Hi there! Let&rsquo;s talk about your hair. Is it fine, medium or thick?</div><div class="phone__say phone__say--me">Quite fine, and I&rsquo;d love more length.</div></div></div>
+          <h3>Step 2: <b>Chat with a hair stylist</b></h3>
+          <p>Your stylist reads your answers and may ask for a photo. Ask anything you like. It all happens by text.</p>
+        </li>
+        <li>
+          <div class="phone-art" role="img" aria-label="Phone showing a recommended shade"><div class="phone" aria-hidden="true"><span class="phone__time">10:12</span><div class="phone__bar"><span class="phone__logo">LOGO</span><span class="phone__icons"><svg viewBox="0 0 18 18"><circle cx="7.2" cy="7.2" r="5.4"/><path d="m11.2 11.2 5.3 5.3"/></svg><svg viewBox="0 0 18 18"><circle cx="9" cy="6" r="3.5"/><path d="M2.5 17c0-8 13-8 13 0"/></svg><svg viewBox="0 0 18 18"><path d="M3 6h12v10H3zM6 6c0-5 6-5 6 0"/></svg></span></div><div class="phone__result"><b>Your <em>match</em></b><img src="assets/images/swatch-bronde-balayage.webp" width="510" height="680" alt="" loading="lazy"></div></div></div>
+          <h3>Step 3: <b>Get your match</b></h3>
+          <p>You receive a personal selection: the set that suits you best and a couple of accessories to go with it.</p>
+        </li>
+        <li>
+          <div class="phone-art" role="img" aria-label="Phone showing the product page of the recommended shade"><div class="phone" aria-hidden="true"><span class="phone__time">10:12</span><div class="phone__bar"><span class="phone__logo">LOGO</span><span class="phone__icons"><svg viewBox="0 0 18 18"><circle cx="7.2" cy="7.2" r="5.4"/><path d="m11.2 11.2 5.3 5.3"/></svg><svg viewBox="0 0 18 18"><circle cx="9" cy="6" r="3.5"/><path d="M2.5 17c0-8 13-8 13 0"/></svg><svg viewBox="0 0 18 18"><path d="M3 6h12v10H3zM6 6c0-5 6-5 6 0"/></svg></span></div><div class="phone__crumb">Home / Seamless / 20&quot; Bronde Balayage</div><img src="assets/images/swatch-bronde-balayage.webp" width="510" height="680" alt="" loading="lazy"></div></div>
+          <h3>Step 4: <b>Shop your favorites</b></h3>
+          <p>Open your match, choose what you love and check out. Your stylist stays there for questions, before and after your order.</p>
+        </li>
+      </ol>
+    </section>
+
+    <h2 class="con-title">What You Get</h2>
+    <section class="con-row con-row--reverse" aria-labelledby="match-title">
+      <img src="assets/images/shade-brown-2.webp" width="714" height="510" alt="Long brown waves seen from behind" loading="lazy">
+      <div class="con-row__copy">
+        <h2 id="match-title">Your match includes:</h2>
+        <ul>
+          <li>A shade and a style chosen for your hair</li>
+          <li>Two accessories that go well with your look</li>
+          <li>A link to shop whenever you are ready</li>
+          <li>Help by text for as long as you need it</li>
+          <li>$50 off your first order of $300 or more</li>
+        </ul>
+        <a class="btn" href="sms:+15555550100">Request your match</a>
+      </div>
+    </section>
+    <section class="con-row" aria-labelledby="team-title">
+      <img src="assets/images/stylist-team.webp" width="900" height="650" alt="Two friends with ash and dark hair, seen from behind" loading="lazy">
+      <div class="con-row__copy">
+        <h2 id="team-title">Our Hair Stylists</h2>
+        <p>Introduce your team here: who they are, where they trained and how long they have worked with extensions. Whether it is your first set or your tenth, they listen first and then suggest what suits you, in plain words and without pressure.</p>
+        <a class="btn" href="sms:+15555550100">Text a stylist</a>
+      </div>
+    </section>
+
+    <!-- ========== REVIEWS ========== Use only real reviews, and a number you can prove. -->
+    <section class="con-reviews" aria-labelledby="words-title">
+      <h2 id="words-title">What Our Customers Say</h2>
+      <div class="swiper con-reviews__slider">
+        <div class="swiper-wrapper">
+              <blockquote class="swiper-slide">&ldquo;Add a real customer review about your stylist service here.&rdquo;</blockquote>
+              <blockquote class="swiper-slide">&ldquo;Add your second review here. Two or three sentences look best in this space, because the text is quite large.&rdquo;</blockquote>
+              <blockquote class="swiper-slide">&ldquo;Add your third review here.&rdquo;</blockquote>
+        </div>
+      </div>
+      <button class="con-reviews__arrow con-reviews__arrow--prev" type="button" aria-label="Previous review"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M7 1 1 7l6 6"/></svg></button>
+      <button class="con-reviews__arrow con-reviews__arrow--next" type="button" aria-label="Next review"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg></button>
+      <div class="con-reviews__dots"></div>
+    </section>
+
+    <section class="con-faq" aria-labelledby="faq-title">
+      <div class="phone-art phone-art--blue" role="img" aria-label="Phone showing the start of a chat"><div class="phone phone--big" aria-hidden="true"><span class="phone__time">10:12</span><div class="phone__bar"><span class="phone__logo">LOGO</span><span class="phone__icons"><svg viewBox="0 0 18 18"><circle cx="7.2" cy="7.2" r="5.4"/><path d="m11.2 11.2 5.3 5.3"/></svg><svg viewBox="0 0 18 18"><circle cx="9" cy="6" r="3.5"/><path d="M2.5 17c0-8 13-8 13 0"/></svg><svg viewBox="0 0 18 18"><path d="M3 6h12v10H3zM6 6c0-5 6-5 6 0"/></svg></span></div><div class="phone__cover"><i>LOGO</i>Your Brand</div><div class="phone__say">We&rsquo;re so happy you&rsquo;re here! What kind of look are you dreaming of?</div><div class="phone__say phone__say--me">The longer the better!</div></div></div>
+      <div class="con-faq__list">
+        <h2 id="faq-title">FAQs</h2>
+          <details name="faq"><summary>Is this service free?</summary><p>Yes. Texting a stylist costs nothing and you do not have to buy anything. Your phone provider may charge for messages.</p></details>
+          <details name="faq"><summary>Can I return or exchange my items?</summary><p>Yes, sealed sets can be sent back within 60 days. The details are in our <a href="return-policy.html"><u>exchange and return policy</u></a>.</p></details>
+          <details name="faq"><summary>How do I know the color will suit me?</summary><p>Your stylist compares photos of your hair in daylight with our shades. Each set also has a tester piece, so you can check before you open the seal.</p></details>
+          <details name="faq"><summary>Is my stylist a real person or AI?</summary><p>Say honestly here who answers the messages: a stylist, an assistant or both.</p></details>
+          <details name="faq"><summary>Why should I work with a stylist?</summary><p>You save time and avoid buying the wrong shade. You get advice on color, length and weight, plus tips for putting your set in.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer__main">
+      <div class="footer__signup">
+        <h2>Sign up to our <em>newsletter</em> to be the first to access new products and expert advice</h2>
+
+        <!-- Set "action" to your email service's form address. Until then the form shows a reminder. -->
+        <form class="signup" action="#" method="post" novalidate data-signup>
+          <label class="visually-hidden" for="su-name">First name</label>
+          <input id="su-name" name="first_name" type="text" placeholder="First name" autocomplete="given-name">
+
+          <label class="visually-hidden" for="su-email">E-mail address</label>
+          <div class="signup__field">
+            <input id="su-email" name="email" type="email" placeholder="E-mail address" autocomplete="email" required>
+          </div>
+
+          <div class="signup__phone">
+            <svg class="flag" viewBox="0 0 38 26" aria-hidden="true"><path fill="#fff" d="M0 0h38v26H0z"/><path stroke="#b22234" stroke-width="2" d="M0 1h38M0 5h38M0 9h38M0 13h38M0 17h38M0 21h38M0 25h38"/><path fill="#3c3b6e" d="M0 0h17v14H0z"/></svg>
+            <label class="visually-hidden" for="su-code">Country code</label>
+            <select id="su-code" name="country_code" autocomplete="tel-country-code">
+              <option value="+1">US +1</option><option value="+44">UK +44</option><option value="+61">AU +61</option>
+            </select>
+            <label class="visually-hidden" for="su-phone">Phone number</label>
+            <input id="su-phone" name="phone" type="tel" placeholder="Phone Number" autocomplete="tel-national">
+          </div>
+
+          <label class="signup__label" for="su-type">I am a</label>
+          <div class="signup__field">
+            <select id="su-type" name="customer_type" required>
+              <option value="">Select an option...</option><option>Customer</option><option>Hair stylist</option><option>Salon owner</option>
+            </select>
+          </div>
+
+          <button type="submit">Subscribe</button>
+          <p class="signup__status" role="status"></p>
+          <p class="signup__legal">By submitting this form you agree to receive marketing emails and texts from Your Brand. Replace this text with your own consent wording. See our <a href="#">Privacy Policy</a> &amp; <a href="#">Terms</a>. You can unsubscribe at any time.</p>
+        </form>
+      </div>
+
+        <nav class="footer__col" aria-label="Your Brand">
+          <h2><button type="button" aria-expanded="false" aria-controls="footer-links-1">Your Brand</button></h2>
+          <ul id="footer-links-1">
+            <li><a href="our-story.html">Our Story</a></li>
+            <li><a href="factory.html">Our Factory</a></li>
+            <li><a href="#">CA Transparency</a></li>
+            <li><a href="hair-extensions-101.html">Hair Extensions 101</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Need Help?">
+          <h2><button type="button" aria-expanded="false" aria-controls="footer-links-2">Need Help?</button></h2>
+          <ul id="footer-links-2">
+            <li><a href="#">My Account</a></li>
+            <li><a href="contact.html">Help &amp; Support</a></li>
+            <li><a href="#">Help Me Choose (Quiz)</a></li>
+            <li><a href="return-policy.html">Exchanges, Returns &amp; Refunds</a></li>
+            <li><a href="#">Order Status</a></li>
+            <li><a href="payments-pricing.html">Payments &amp; Pricing</a></li>
+            <li><a href="#">Current Promotions</a></li>
+            <li><a href="#">Shipping &amp; Delivery</a></li>
+            <li><a href="text-a-stylist.html">Text a Hair Stylist</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Why Your Brand">
+          <h2><button type="button" aria-expanded="false" aria-controls="footer-links-3">Why Your Brand</button></h2>
+          <ul id="footer-links-3">
+            <li><a href="our-story.html">Why Your Brand?</a></li>
+            <li><a href="remy-clip-ins.html">100% Remy Hair</a></li>
+            <li><a href="#">Shipping Worldwide</a></li>
+            <li><a href="#">Helpful Hair Tutorials</a></li>
+            <li><a href="#">Give $25, Get $25</a></li>
+            <li><a href="#">Hair Recycling Program</a></li>
+          </ul>
+        </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <ul class="footer__social">
+        <li><a href="https://www.facebook.com/shopify" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 22v-8.5h2.9l.5-3.6H14V7.8c0-1 .4-1.7 1.8-1.7h1.7V2.9C17 2.8 16 2.7 15 2.7c-2.8 0-4.6 1.6-4.6 4.6v2.6H7.3v3.6h3.1V22z"/></svg></a></li>
+        <li><a href="https://www.instagram.com/shopify" aria-label="Instagram"><svg class="is-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5"/><circle cx="12" cy="12" r="4.2"/><path d="M17 7h.01"/></svg></a></li>
+        <li><a href="https://www.youtube.com/shopify" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 4h16a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zm5.5 4.5v7l6.5-3.5z"/></svg></a></li>
+        <li><a href="https://www.tiktok.com/@shopify" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2.5h3.3c.3 2.4 1.7 4 4.2 4.2v3.3c-1.6 0-3-.5-4.2-1.3v6.6a6 6 0 1 1-6-6h.8v3.5a2.6 2.6 0 1 0 1.9 2.5z"/></svg></a></li>
+      </ul>
+
+      <div class="footer__country">
+        <svg class="flag" viewBox="0 0 38 26" aria-hidden="true"><path fill="#fff" d="M0 0h38v26H0z"/><path stroke="#b22234" stroke-width="2" d="M0 1h38M0 5h38M0 9h38M0 13h38M0 17h38M0 21h38M0 25h38"/><path fill="#3c3b6e" d="M0 0h17v14H0z"/></svg>
+        <label class="visually-hidden" for="country">Country and currency</label>
+        <select id="country"><option>United States (USD $)</option><option>United Kingdom (GBP &pound;)</option><option>Canada (CAD $)</option></select>
+      </div>
+
+      <p>Copyright &copy; <span data-year>2026</span>, Your Brand. All Rights Reserved.</p>
+      <ul class="footer__policies">
+        <li><a href="#">Privacy Policy</a></li><li><a href="#">Cookie Policy</a></li><li><a href="#">Terms and Conditions</a></li><li><a href="#">California Supply Chain Transparency Act</a></li><li><a href="#">Accessibility</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ========== SEARCH DRAWER ========== -->
+  <dialog class="drawer drawer--search" id="search-drawer" aria-label="Search">
+    <button class="drawer__close" type="button" data-close aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <!-- Opens search.html?q=... -->
+    <form class="search" role="search" action="search.html" method="get">
+      <button type="submit" aria-label="Search"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.2" cy="7.2" r="5.4"/><path d="m11.2 11.2 5.3 5.3"/></svg></button>
+      <label class="visually-hidden" for="search-input">Search products</label>
+      <input id="search-input" type="search" name="q" placeholder="Search Hair Extensions/Accessories" autocomplete="off" required>
+    </form>
+  </dialog>
+
+  <!-- ========== BAG DRAWER ========== -->
+  <dialog class="drawer drawer--bag" id="bag-drawer" aria-labelledby="bag-title">
+    <div class="bag__scroll">
+      <h2 id="bag-title">My Bag</h2>
+      <button class="drawer__close" type="button" data-close aria-label="Close bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <ul class="bag__items"></ul>
+      <p class="bag__empty">Your bag is empty. <a href="collection.html">Shop hair extensions</a></p>
+          <section class="bag__row" aria-labelledby="bag-row-1">
+            <h3 id="bag-row-1">You May Also Like</h3>
+            <div class="swiper bag__slider">
+              <div class="swiper-wrapper">
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-neutral-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Neutral Brown Clip-Ins (180g)</a></h4>
+                <p>$315.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Neutral Brown Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-dark-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Dark Brown Clip-Ins (180g)</a></h4>
+                <p>$315.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Dark Brown Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-bronde-balayage.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Bronde Balayage Clip-Ins (180g)</a></h4>
+                <p>$360.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Bronde Balayage Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-mocha-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Mocha Brown Clip-Ins (180g)</a></h4>
+                <p>$315.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Mocha Brown Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-cream-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Dimensional Cream Blonde Clip-Ins (180g)</a></h4>
+                <p>$360.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Dimensional Cream Blonde Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-chocolate-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Chocolate Brown Clip-Ins (180g)</a></h4>
+                <p>$315.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Chocolate Brown Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              </div>
+              <div class="swiper-scrollbar bag__scrollbar"></div>
+            </div>
+          </section>
+          <section class="bag__row" aria-labelledby="bag-row-2">
+            <h3 id="bag-row-2">Pairs With</h3>
+            <div class="swiper bag__slider">
+              <div class="swiper-wrapper">
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-bag.webp" width="340" height="450" alt="" loading="lazy"></a>
+                <h4><a href="product.html">Hair Extension Carrier</a></h4>
+                <p>$35.00</p>
+                <button type="button" data-add aria-label="Add to cart: Hair Extension Carrier">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-brush.webp" width="340" height="450" alt="" loading="lazy"></a>
+                <h4><a href="product.html">Detangling Brush</a></h4>
+                <p>$25.00</p>
+                <button type="button" data-add aria-label="Add to cart: Detangling Brush">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-ties.webp" width="340" height="450" alt="" loading="lazy"></a>
+                <h4><a href="product.html">Hair Ties, Set of 3</a></h4>
+                <p>$12.00</p>
+                <button type="button" data-add aria-label="Add to cart: Hair Ties, Set of 3">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-wood.webp" width="340" height="450" alt="" loading="lazy"></a>
+                <h4><a href="product.html">Wooden Brush</a></h4>
+                <p>$30.00</p>
+                <button type="button" data-add aria-label="Add to cart: Wooden Brush">Add To Cart</button>
+              </article>
+              </div>
+              <div class="swiper-scrollbar bag__scrollbar"></div>
+            </div>
+          </section>
+    </div>
+
+    <div class="bag__footer">
+      <!-- Optional paid extra. It is off until the customer turns it on; data-price is the cost in dollars. -->
+      <label class="protection">
+        <svg viewBox="0 0 50 56" aria-hidden="true"><path fill="#2a3349" d="M25 0 50 8v24c0 12-11 19-25 24C11 51 0 44 0 32V8z"/><path fill="none" stroke="#fff" stroke-width="5" d="m14 28 8 8 15-17"/></svg>
+        <span class="protection__copy"><strong>Shipping Protection</strong><span>Protection against loss, theft, or damage in transit.</span></span>
+        <span class="protection__side"><span>$6.20</span><input type="checkbox" role="switch" data-protection data-price="6.20" aria-label="Add shipping protection for $6.20"></span>
+      </label>
+      <a class="protection__terms" href="#">Terms and Conditions</a>
+      <p class="bag__total" role="status"><span>Subtotal</span> <span data-subtotal>$0.00</span></p>
+      <div class="bag__buttons"><a href="cart.html">View Bag</a><a href="#">Checkout</a></div>
+    </div>
+  </dialog>
+
+  <!-- ========== FLOATING SIDE TAB ========== -->
+  <button class="side-tab" type="button" aria-expanded="false" aria-controls="stylist-card">Text a Hair Stylist</button>
+  <!-- Opens from the tab. data-auto opens it once per visit on larger screens; remove data-auto to stop that. -->
+  <section class="stylist-card" id="stylist-card" aria-labelledby="stylist-title" data-auto hidden>
+    <button class="stylist-card__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <h2 id="stylist-title">Find what&rsquo;s right for you</h2>
+    <p>Text one of our hair stylists for personalized recommendations.</p>
+    <div><button class="stylist-card__later" type="button">Not Now</button><a href="text-a-stylist.html">Get Started</a></div>
+  </section>
+
+  <!-- ========== HELP BUTTON ========== -->
+  <a class="help-button" href="contact.html" aria-label="Get help">?</a>
+
+  <script src="assets/vendor/swiper-bundle.min.js"></script>
+  <script src="assets/js/bag.js"></script>
+  <script src="assets/js/script.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

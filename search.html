@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search | Your Brand</title>
+  <meta name="description" content="Replace this with your own meta description.">
+
+  <link rel="stylesheet" href="assets/vendor/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/collection.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="search-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== ANNOUNCEMENT BAR (Swiper) ========== -->
+  <section class="announcement" aria-label="Announcements">
+    <button class="announcement__arrow announcement__arrow--prev" type="button" aria-label="Previous announcement">
+      <svg viewBox="0 0 8 14" aria-hidden="true"><path d="M7 1 1 7l6 6"/></svg>
+    </button>
+    <div class="swiper announcement__slider">
+      <div class="swiper-wrapper">
+        <p class="swiper-slide">Free Standard Shipping on Orders $225+</p>
+        <p class="swiper-slide">Save Up to 60% Off Select Styles</p>
+        <p class="swiper-slide">Your Third Announcement Here</p>
+      </div>
+    </div>
+    <button class="announcement__arrow announcement__arrow--next" type="button" aria-label="Next announcement">
+      <svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg>
+    </button>
+  </section>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <button class="icon-btn header__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- LOGO: replace the <span> with <img src="assets/images/logo.png" alt="Brand name" width="82" height="22"> -->
+    <a class="header__logo" href="index.html" aria-label="Home"><span>LOGO</span></a>
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul class="nav__list">
+        <li class="nav__item">
+          <a href="collection.html">Hair Extensions</a>
+          <button class="nav__more" type="button" aria-expanded="false" aria-controls="nav-sub-1" aria-label="Show links: Hair Extensions"></button>
+          <ul class="nav__sub" id="nav-sub-1">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="collection.html">Seamless Collection</a></li>
+            <li><a href="product.html">20&quot; Seamless Off Black Clip-Ins</a></li>
+            <li><a href="search.html?q=hair">Search</a></li>
+            <li><a href="cart.html">My Bag</a></li>
+          </ul>
+        </li>
+        <li><a href="#">Accessories &amp; Haircare</a></li>
+        <li class="nav__item">
+          <a href="hair-extensions-101.html">Help Me Choose</a>
+          <button class="nav__more" type="button" aria-expanded="false" aria-controls="nav-sub-2" aria-label="Show links: Help Me Choose"></button>
+          <ul class="nav__sub" id="nav-sub-2">
+            <li><a href="hair-extensions-101.html">Hair Extensions 101</a></li>
+            <li><a href="remy-clip-ins.html">Remy Clip-In Hair Extensions</a></li>
+            <li><a href="text-a-stylist.html">Text A Stylist</a></li>
+          </ul>
+        </li>
+        <li class="nav__item">
+          <a href="our-story.html">Community</a>
+          <button class="nav__more" type="button" aria-expanded="false" aria-controls="nav-sub-3" aria-label="Show links: Community"></button>
+          <ul class="nav__sub" id="nav-sub-3">
+            <li><a href="our-story.html">Our Story</a></li>
+            <li><a href="factory.html">Our Factory</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="return-policy.html">Exchange &amp; Return Policy</a></li>
+            <li><a href="payments-pricing.html">Payments &amp; Pricing</a></li>
+          </ul>
+        </li>
+        <li><a href="text-a-stylist.html">Text A Stylist</a></li>
+        <li><a href="#">Learning Center</a></li>
+      </ul>
+    </nav>
+
+    <div class="header__icons">
+      <button class="icon-btn" type="button" data-search-toggle aria-label="Search" aria-haspopup="dialog">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.2" cy="7.2" r="5.4"/><path d="m11.2 11.2 5.3 5.3"/></svg>
+      </button>
+      <a class="icon-btn" href="#" aria-label="Account">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="5.8" r="4"/><path d="M1.8 17c0-4.3 2.9-7.2 7.2-7.2s7.2 2.9 7.2 7.2"/></svg>
+      </a>
+      <button class="icon-btn" type="button" data-bag-open aria-label="Shopping bag, 0 items" aria-haspopup="dialog">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1.7 5.2h14.6v11.1H1.7zM5.7 5.2C5.7 2.8 7 1.5 9 1.5s3.3 1.3 3.3 3.7"/></svg>
+        <span class="bag-count" data-bag-count>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Works without a server: collection.js looks for the words of ?q= in the cards below.
+         In a live shop, let your server print the results instead. -->
+    <section class="page-head page-head--search">
+      <h1 data-search-title>Search results</h1>
+    </section>
+
+    <!-- ========== FILTERS + PRODUCTS ========== -->
+    <div class="collection" data-collection>
+      <button class="collection__open" type="button" aria-haspopup="dialog" aria-controls="filters">Filter &amp; Sort</button>
+
+      <form class="filters" id="filters" aria-label="Filter and sort">
+        <div class="filters__top">
+          <h2>Filter &amp; Sort</h2>
+          <button class="filters__close" type="button" aria-label="Close filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+        </div>
+        <div class="filters__scroll">
+          <label class="filters__sort">Sort by
+            <select data-sort><option value="featured">Featured</option><option value="price-asc">Price, low to high</option><option value="price-desc">Price, high to low</option><option value="title-asc">Alphabetically, A-Z</option><option value="title-desc">Alphabetically, Z-A</option></select>
+          </label>
+          <section class="filter-group">
+            <h3><button type="button" aria-expanded="true" aria-controls="filter-length">Length<svg viewBox="0 0 14 8" aria-hidden="true"><path d="m1 7 6-6 6 6"/></svg></button></h3>
+            <ul id="filter-length">
+              <li><label><input type="checkbox" name="length" value="12"> 12&quot;</label></li>
+              <li><label><input type="checkbox" name="length" value="16"> 16&quot;</label></li>
+              <li><label><input type="checkbox" name="length" value="20"> 20&quot;</label></li>
+              <li><label><input type="checkbox" name="length" value="24"> 24&quot;</label></li>
+            </ul>
+          </section>
+          <section class="filter-group">
+            <h3><button type="button" aria-expanded="true" aria-controls="filter-shade">Shade<svg viewBox="0 0 14 8" aria-hidden="true"><path d="m1 7 6-6 6 6"/></svg></button></h3>
+            <ul id="filter-shade">
+              <li><label><input type="checkbox" name="shade" value="balayage"> Balayage</label></li>
+              <li><label><input type="checkbox" name="shade" value="black"> Black</label></li>
+              <li><label><input type="checkbox" name="shade" value="blonde"> Blonde</label></li>
+              <li><label><input type="checkbox" name="shade" value="brown"> Brown</label></li>
+              <li><label><input type="checkbox" name="shade" value="dimensional"> Dimensional</label></li>
+              <li><label><input type="checkbox" name="shade" value="gray"> Gray</label></li>
+              <li><label><input type="checkbox" name="shade" value="highlights"> Highlights</label></li>
+              <li><label><input type="checkbox" name="shade" value="red"> Red</label></li>
+            </ul>
+          </section>
+          <section class="filter-group">
+            <h3><button type="button" aria-expanded="true" aria-controls="filter-color">Color<svg viewBox="0 0 14 8" aria-hidden="true"><path d="m1 7 6-6 6 6"/></svg></button></h3>
+            <ul id="filter-color">
+              <li><label><input type="checkbox" name="color" value="ash-brown-balayage"> Ash Brown Balayage</label></li>
+              <li><label><input type="checkbox" name="color" value="ash-brown-highlights"> Ash Brown Highlights</label></li>
+              <li><label><input type="checkbox" name="color" value="beige-blonde-balayage"> Beige Blonde Balayage</label></li>
+              <li><label><input type="checkbox" name="color" value="blonde-balayage"> Blonde Balayage</label></li>
+              <li><label><input type="checkbox" name="color" value="bronde-balayage"> Bronde Balayage</label></li>
+              <li><label><input type="checkbox" name="color" value="chestnut-brown"> Chestnut Brown</label></li>
+              <li><label><input type="checkbox" name="color" value="chestnut-brown-balayage"> Chestnut Brown Balayage</label></li>
+              <li><label><input type="checkbox" name="color" value="chocolate-brown"> Chocolate Brown</label></li>
+              <li><label><input type="checkbox" name="color" value="chocolate-brown-balayage"> Chocolate Brown Balayage</label></li>
+              <li><label><input type="checkbox" name="color" value="dark-brown"> Dark Brown</label></li>
+              <li><label><input type="checkbox" name="color" value="dimensional-beige-blonde"> Dimensional Beige Blonde</label></li>
+              <li><label><input type="checkbox" name="color" value="dimensional-buttery-champagne-blonde-root-melt"> Dimensional Buttery Champagne Blonde Root Melt</label></li>
+              <li><label><input type="checkbox" name="color" value="dimensional-caramel-honey-blonde-root-melt"> Dimensional Caramel Honey Blonde Root Melt</label></li>
+              <li><label><input type="checkbox" name="color" value="dimensional-cream-blonde"> Dimensional Cream Blonde</label></li>
+              <li><label><input type="checkbox" name="color" value="dimensional-natural-blonde"> Dimensional Natural Blonde</label></li>
+              <li><label><input type="checkbox" name="color" value="dimensional-rooted-espresso-brown"> Dimensional Rooted Espresso Brown</label></li>
+              <li><label><input type="checkbox" name="color" value="dimensional-rooted-honey-espresso"> Dimensional Rooted Honey Espresso</label></li>
+              <li><label><input type="checkbox" name="color" value="dimensional-rooted-light-bronde"> Dimensional Rooted Light Bronde</label></li>
+              <li><label><input type="checkbox" name="color" value="dimensional-rooted-platinum-pearl-blonde"> Dimensional Rooted Platinum Pearl Blonde</label></li>
+              <li><label><input type="checkbox" name="color" value="dimensional-rooted-sunkissed-brown"> Dimensional Rooted Sunkissed Brown</label></li>
+              <li><label><input type="checkbox" name="color" value="jet-black"> Jet Black</label></li>
+              <li><label><input type="checkbox" name="color" value="medium-natural-brown"> Medium Natural Brown</label></li>
+              <li><label><input type="checkbox" name="color" value="mocha-brown"> Mocha Brown</label></li>
+              <li><label><input type="checkbox" name="color" value="mocha-brown-balayage"> Mocha Brown Balayage</label></li>
+              <li><label><input type="checkbox" name="color" value="natural-red"> Natural Red</label></li>
+              <li><label><input type="checkbox" name="color" value="neutral-brown"> Neutral Brown</label></li>
+              <li><label><input type="checkbox" name="color" value="off-black"> Off Black</label></li>
+              <li><label><input type="checkbox" name="color" value="platinum-blonde"> Platinum Blonde</label></li>
+            </ul>
+          </section>
+        </div>
+        <div class="filters__actions">
+          <button class="filters__clear" type="reset">Clear All</button>
+          <button class="filters__apply" type="button">View <span data-count>76 products</span></button>
+        </div>
+      </form>
+
+      <section class="collection__main" aria-label="Products">
+        <div class="toolbar">
+          <p class="toolbar__label"><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M3 1v11M3 16v3M9 1v3M9 8v11M15 1v9M15 14v5"/><circle cx="3" cy="14" r="2"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/></svg> Filters</p>
+          <!-- data-total: number of products in the list below -->
+          <p class="toolbar__count" data-count data-total="76" role="status">76 products</p>
+          <label class="toolbar__sort">Sort: <select data-sort><option value="featured">Featured</option><option value="price-asc">Price, low to high</option><option value="price-desc">Price, high to low</option><option value="title-asc">Alphabetically, A-Z</option><option value="title-desc">Alphabetically, Z-A</option></select></label>
+        </div>
+
+        <!-- Each card's data-length / data-shade / data-color must match the filter values -->
+        <ul class="product-grid" data-page-size="48">
+          <li class="product-card" data-length="" data-shade="" data-color="" data-price="8.5" data-keywords="hair accessories haircare">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/search-ties-brown.webp" width="510" height="680" alt="Soft Hold Hair Ties: Brown" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">Soft Hold Hair Ties: Brown</a></h3>
+            <p class="product-card__price"><del><span class="visually-hidden">Old price: </span>$17.00</del> <ins>$8.50</ins></p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: Soft Hold Hair Ties: Brown">Quick View</button>
+          </li>
+          <li class="product-card" data-length="" data-shade="" data-color="" data-price="8.5" data-keywords="hair accessories haircare">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/search-ties-black.webp" width="510" height="680" alt="Soft Hold Hair Ties: Black" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">Soft Hold Hair Ties: Black</a></h3>
+            <p class="product-card__price"><del><span class="visually-hidden">Old price: </span>$17.00</del> <ins>$8.50</ins></p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: Soft Hold Hair Ties: Black">Quick View</button>
+          </li>
+          <li class="product-card" data-length="" data-shade="" data-color="" data-price="8.5" data-keywords="hair accessories haircare">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/search-ties-blonde.webp" width="510" height="680" alt="Soft Hold Hair Ties: Blonde" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">Soft Hold Hair Ties: Blonde</a></h3>
+            <p class="product-card__price"><del><span class="visually-hidden">Old price: </span>$17.00</del> <ins>$8.50</ins></p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: Soft Hold Hair Ties: Blonde">Quick View</button>
+          </li>
+          <li class="product-card" data-length="" data-shade="" data-color="" data-price="12.5" data-keywords="hair accessories haircare">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-wood.webp" width="340" height="450" alt="Detangling Wet Hairbrush" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">Detangling Wet Hairbrush</a></h3>
+            <p class="product-card__price"><del><span class="visually-hidden">Old price: </span>$25.00</del> <ins>$12.50</ins></p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: Detangling Wet Hairbrush">Quick View</button>
+          </li>
+          <li class="product-card" data-length="" data-shade="" data-color="" data-price="14.5" data-keywords="hair accessories haircare">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/search-oil.webp" width="510" height="680" alt="Luminous Shine Hair Oil" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">Luminous Shine Hair Oil</a></h3>
+            <p class="product-card__price"><del><span class="visually-hidden">Old price: </span>$29.00</del> <ins>$14.50</ins></p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: Luminous Shine Hair Oil">Quick View</button>
+          </li>
+          <li class="product-card" data-length="" data-shade="" data-color="" data-price="16.5" data-keywords="hair accessories haircare">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/search-mask.webp" width="510" height="680" alt="Length Repair Hair Mask" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">Length Repair Hair Mask</a></h3>
+            <p class="product-card__price"><del><span class="visually-hidden">Old price: </span>$33.00</del> <ins>$16.50</ins></p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: Length Repair Hair Mask">Quick View</button>
+          </li>
+          <li class="product-card" data-length="" data-shade="" data-color="" data-price="8.5" data-keywords="hair accessories haircare">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/search-ties-red.webp" width="510" height="680" alt="Soft Hold Hair Ties: Red" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">Soft Hold Hair Ties: Red</a></h3>
+            <p class="product-card__price"><del><span class="visually-hidden">Old price: </span>$17.00</del> <ins>$8.50</ins></p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: Soft Hold Hair Ties: Red">Quick View</button>
+          </li>
+          <li class="product-card" data-length="" data-shade="" data-color="" data-price="20" data-keywords="hair accessories haircare">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-brush.webp" width="340" height="450" alt="Loop Hair Extensions Brush" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">Loop Hair Extensions Brush</a></h3>
+            <p class="product-card__price">$20.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: Loop Hair Extensions Brush">Quick View</button>
+          </li>
+          <li class="product-card" data-length="" data-shade="" data-color="" data-price="35" data-keywords="hair accessories haircare">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-bag.webp" width="340" height="450" alt="Hair Extension Carrier" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">Hair Extension Carrier</a></h3>
+            <p class="product-card__price">$35.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: Hair Extension Carrier">Quick View</button>
+          </li>
+          <li class="product-card" data-length="" data-shade="" data-color="" data-price="7.5" data-keywords="hair accessories haircare">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/search-scrunchies.webp" width="510" height="680" alt="Hair Scrunchie Trio" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">Hair Scrunchie Trio</a></h3>
+            <p class="product-card__price"><del><span class="visually-hidden">Old price: </span>$15.00</del> <ins>$7.50</ins></p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: Hair Scrunchie Trio">Quick View</button>
+          </li>
+          <li class="product-card" data-length="16" data-shade="blonde dimensional" data-color="dimensional-caramel-honey-blonde-root-melt" data-price="345" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-honey-melt.webp" width="510" height="680" alt="16&quot; Dimensional Caramel Honey Blonde Root Melt Halo Hair Extensions (140g)" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">16&quot; Dimensional Caramel Honey Blonde Root Melt Halo Hair Extensions (140g)</a></h3>
+            <p class="product-card__price">$345.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 16&quot; Dimensional Caramel Honey Blonde Root Melt Halo Hair Extensions (140g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="16" data-shade="blonde dimensional" data-color="dimensional-buttery-champagne-blonde-root-melt" data-price="345" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-champagne.webp" width="510" height="680" alt="16&quot; Dimensional Buttery Champagne Blonde Root Melt Halo Hair Extensions (140g)" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">16&quot; Dimensional Buttery Champagne Blonde Root Melt Halo Hair Extensions (140g)</a></h3>
+            <p class="product-card__price">$345.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 16&quot; Dimensional Buttery Champagne Blonde Root Melt Halo Hair Extensions (140g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="16" data-shade="blonde dimensional" data-color="dimensional-rooted-platinum-pearl-blonde" data-price="345" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-platinum.webp" width="510" height="680" alt="16&quot; Dimensional Rooted Platinum Pearl Blonde Halo Hair Extensions (140g)" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">16&quot; Dimensional Rooted Platinum Pearl Blonde Halo Hair Extensions (140g)</a></h3>
+            <p class="product-card__price">$345.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 16&quot; Dimensional Rooted Platinum Pearl Blonde Halo Hair Extensions (140g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="blonde dimensional" data-color="dimensional-caramel-honey-blonde-root-melt" data-price="390" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-honey-melt.webp" width="510" height="680" alt="20&quot; Dimensional Caramel Honey Blonde Root Melt Halo Hair Extensions (180g)" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Dimensional Caramel Honey Blonde Root Melt Halo Hair Extensions (180g)</a></h3>
+            <p class="product-card__price">$390.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Dimensional Caramel Honey Blonde Root Melt Halo Hair Extensions (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="blonde dimensional" data-color="dimensional-buttery-champagne-blonde-root-melt" data-price="390" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-champagne.webp" width="510" height="680" alt="20&quot; Dimensional Buttery Champagne Blonde Root Melt Halo Hair Extensions (180g)" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Dimensional Buttery Champagne Blonde Root Melt Halo Hair Extensions (180g)</a></h3>
+            <p class="product-card__price">$390.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Dimensional Buttery Champagne Blonde Root Melt Halo Hair Extensions (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="blonde dimensional" data-color="dimensional-rooted-platinum-pearl-blonde" data-price="390" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-platinum.webp" width="510" height="680" alt="20&quot; Dimensional Rooted Platinum Pearl Blonde Halo Hair Extensions (180g)" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Dimensional Rooted Platinum Pearl Blonde Halo Hair Extensions (180g)</a></h3>
+            <p class="product-card__price">$390.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Dimensional Rooted Platinum Pearl Blonde Halo Hair Extensions (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="black" data-color="off-black" data-price="345" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-off-black.webp" width="510" height="680" alt="20&quot; Off Black Halo Hair Extensions (180g)" loading="lazy"><img class="product-card__hover" src="assets/images/weft-black.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Off Black Halo Hair Extensions (180g)</a></h3>
+            <p class="product-card__price">$345.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Off Black Halo Hair Extensions (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="brown" data-color="dark-brown" data-price="345" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-dark-brown.webp" width="510" height="680" alt="20&quot; Dark Brown Halo Hair Extensions (180g)" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Dark Brown Halo Hair Extensions (180g)</a></h3>
+            <p class="product-card__price">$345.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Dark Brown Halo Hair Extensions (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="brown" data-color="chocolate-brown" data-price="345" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-chocolate-brown.webp" width="510" height="680" alt="20&quot; Chocolate Brown Halo Hair Extensions (180g)" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Chocolate Brown Halo Hair Extensions (180g)</a></h3>
+            <p class="product-card__price">$345.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Chocolate Brown Halo Hair Extensions (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="brown" data-color="chestnut-brown" data-price="345" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-chestnut.webp" width="510" height="680" alt="20&quot; Chestnut Brown Halo Hair Extensions (180g)" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Chestnut Brown Halo Hair Extensions (180g)</a></h3>
+            <p class="product-card__price">$345.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Chestnut Brown Halo Hair Extensions (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="black" data-color="jet-black" data-price="345" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-jet-black.webp" width="510" height="680" alt="20&quot; Jet Black Halo Hair Extensions (180g)" loading="lazy"><img class="product-card__hover" src="assets/images/weft-black.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Jet Black Halo Hair Extensions (180g)</a></h3>
+            <p class="product-card__price">$345.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Jet Black Halo Hair Extensions (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="red" data-color="natural-red" data-price="345" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-natural-red.webp" width="510" height="680" alt="20&quot; Natural Red Halo Hair Extensions (180g)" loading="lazy"><img class="product-card__hover" src="assets/images/weft-red.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Natural Red Halo Hair Extensions (180g)</a></h3>
+            <p class="product-card__price">$345.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Natural Red Halo Hair Extensions (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="16" data-shade="blonde dimensional" data-color="dimensional-caramel-honey-blonde-root-melt" data-price="165" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-honey-melt.webp" width="510" height="680" alt="16&quot; Dimensional Caramel Honey Blonde Root Melt Thinning Hair Fill-Ins (80g)" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">16&quot; Dimensional Caramel Honey Blonde Root Melt Thinning Hair Fill-Ins (80g)</a></h3>
+            <p class="product-card__price">$165.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 16&quot; Dimensional Caramel Honey Blonde Root Melt Thinning Hair Fill-Ins (80g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="16" data-shade="blonde dimensional" data-color="dimensional-buttery-champagne-blonde-root-melt" data-price="165" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-champagne.webp" width="510" height="680" alt="16&quot; Dimensional Buttery Champagne Blonde Root Melt Thinning Hair Fill-Ins (80g)" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">16&quot; Dimensional Buttery Champagne Blonde Root Melt Thinning Hair Fill-Ins (80g)</a></h3>
+            <p class="product-card__price">$165.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 16&quot; Dimensional Buttery Champagne Blonde Root Melt Thinning Hair Fill-Ins (80g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="16" data-shade="blonde dimensional" data-color="dimensional-rooted-platinum-pearl-blonde" data-price="165" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-platinum.webp" width="510" height="680" alt="16&quot; Dimensional Rooted Platinum Pearl Blonde Thinning Hair Fill-Ins (80g)" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">16&quot; Dimensional Rooted Platinum Pearl Blonde Thinning Hair Fill-Ins (80g)</a></h3>
+            <p class="product-card__price">$165.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 16&quot; Dimensional Rooted Platinum Pearl Blonde Thinning Hair Fill-Ins (80g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="blonde dimensional" data-color="dimensional-caramel-honey-blonde-root-melt" data-price="210" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-honey-melt.webp" width="510" height="680" alt="20&quot; Dimensional Caramel Honey Blonde Root Melt Thinning Hair Fill-Ins (95g)" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Dimensional Caramel Honey Blonde Root Melt Thinning Hair Fill-Ins (95g)</a></h3>
+            <p class="product-card__price">$210.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Dimensional Caramel Honey Blonde Root Melt Thinning Hair Fill-Ins (95g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="blonde dimensional" data-color="dimensional-buttery-champagne-blonde-root-melt" data-price="210" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-champagne.webp" width="510" height="680" alt="20&quot; Dimensional Buttery Champagne Blonde Root Melt Thinning Hair Fill-Ins (95g)" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Dimensional Buttery Champagne Blonde Root Melt Thinning Hair Fill-Ins (95g)</a></h3>
+            <p class="product-card__price">$210.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Dimensional Buttery Champagne Blonde Root Melt Thinning Hair Fill-Ins (95g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="blonde dimensional" data-color="dimensional-rooted-platinum-pearl-blonde" data-price="210" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-platinum.webp" width="510" height="680" alt="20&quot; Dimensional Rooted Platinum Pearl Blonde Thinning Hair Fill-Ins (95g)" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Dimensional Rooted Platinum Pearl Blonde Thinning Hair Fill-Ins (95g)</a></h3>
+            <p class="product-card__price">$210.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Dimensional Rooted Platinum Pearl Blonde Thinning Hair Fill-Ins (95g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="black" data-color="off-black" data-price="315" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-off-black.webp" width="510" height="680" alt="Off Black hair"><img class="product-card__hover" src="assets/images/weft-black.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Seamless Off Black Clip-Ins (180g)</a></h3>
+            <p class="product-card__price">$315.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Seamless Off Black Clip-Ins (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="brown" data-color="dark-brown" data-price="315" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-dark-brown.webp" width="510" height="680" alt="Dark Brown hair"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Seamless Dark Brown Clip-Ins (180g)</a></h3>
+            <p class="product-card__price">$315.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Seamless Dark Brown Clip-Ins (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="16" data-shade="brown" data-color="dark-brown" data-price="260" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-dark-brown.webp" width="510" height="680" alt="Dark Brown hair"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">16&quot; Seamless Dark Brown Clip-Ins (160g)</a></h3>
+            <p class="product-card__price">$260.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 16&quot; Seamless Dark Brown Clip-Ins (160g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="brown" data-color="mocha-brown" data-price="315" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-mocha-brown.webp" width="510" height="680" alt="Mocha Brown hair"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Seamless Mocha Brown Clip-Ins (180g)</a></h3>
+            <p class="product-card__price">$315.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Seamless Mocha Brown Clip-Ins (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="blonde dimensional" data-color="dimensional-buttery-champagne-blonde-root-melt" data-price="360" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-champagne.webp" width="510" height="680" alt="Dimensional Buttery Champagne Blonde Root Melt hair"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Seamless Dimensional Buttery Champagne Blonde Root Melt Clip-Ins (180g)</a></h3>
+            <p class="product-card__price">$360.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Seamless Dimensional Buttery Champagne Blonde Root Melt Clip-Ins (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="brown" data-color="chocolate-brown" data-price="315" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-chocolate-brown.webp" width="510" height="680" alt="Chocolate Brown hair"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Seamless Chocolate Brown Clip-Ins (180g)</a></h3>
+            <p class="product-card__price">$315.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Seamless Chocolate Brown Clip-Ins (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="blonde dimensional" data-color="dimensional-cream-blonde" data-price="360" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-cream-blonde.webp" width="510" height="680" alt="Dimensional Cream Blonde hair"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Seamless Dimensional Cream Blonde Clip-Ins (180g)</a></h3>
+            <p class="product-card__price">$360.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Seamless Dimensional Cream Blonde Clip-Ins (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="16" data-shade="brown dimensional" data-color="dimensional-rooted-sunkissed-brown" data-price="305" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-sunkissed-brown.webp" width="510" height="680" alt="Dimensional Rooted Sunkissed Brown hair"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <span class="badge">New</span>
+            <h3 class="product-card__title"><a href="product.html">16&quot; Seamless Dimensional Rooted Sunkissed Brown Clip-Ins (160g)</a></h3>
+            <p class="product-card__price">$305.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 16&quot; Seamless Dimensional Rooted Sunkissed Brown Clip-Ins (160g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="blonde dimensional" data-color="dimensional-beige-blonde" data-price="360" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-beige-blonde.webp" width="510" height="680" alt="Dimensional Beige Blonde hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Seamless Dimensional Beige Blonde Clip-Ins (180g)</a></h3>
+            <p class="product-card__price">$360.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Seamless Dimensional Beige Blonde Clip-Ins (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="16" data-shade="brown" data-color="mocha-brown" data-price="260" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-mocha-brown.webp" width="510" height="680" alt="Mocha Brown hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">16&quot; Seamless Mocha Brown Clip-Ins (160g)</a></h3>
+            <p class="product-card__price">$260.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 16&quot; Seamless Mocha Brown Clip-Ins (160g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="16" data-shade="black" data-color="off-black" data-price="260" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-off-black.webp" width="510" height="680" alt="Off Black hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-black.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">16&quot; Seamless Off Black Clip-Ins (160g)</a></h3>
+            <p class="product-card__price">$260.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 16&quot; Seamless Off Black Clip-Ins (160g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="brown dimensional" data-color="dimensional-rooted-sunkissed-brown" data-price="360" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-sunkissed-brown.webp" width="510" height="680" alt="Dimensional Rooted Sunkissed Brown hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <span class="badge">New</span>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Seamless Dimensional Rooted Sunkissed Brown Clip-Ins (180g)</a></h3>
+            <p class="product-card__price">$360.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Seamless Dimensional Rooted Sunkissed Brown Clip-Ins (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="brown" data-color="medium-natural-brown" data-price="315" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-natural-brown.webp" width="510" height="680" alt="Medium Natural Brown hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <span class="badge">New Color</span>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Seamless Medium Natural Brown Clip-Ins (180g)</a></h3>
+            <p class="product-card__price">$315.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Seamless Medium Natural Brown Clip-Ins (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="16" data-shade="blonde dimensional" data-color="dimensional-cream-blonde" data-price="305" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-cream-blonde.webp" width="510" height="680" alt="Dimensional Cream Blonde hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">16&quot; Seamless Dimensional Cream Blonde Clip-Ins (160g)</a></h3>
+            <p class="product-card__price">$305.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 16&quot; Seamless Dimensional Cream Blonde Clip-Ins (160g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="16" data-shade="balayage brown" data-color="bronde-balayage" data-price="305" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-bronde-balayage.webp" width="510" height="680" alt="Bronde Balayage hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">16&quot; Seamless Bronde Balayage Clip-Ins (160g)</a></h3>
+            <p class="product-card__price">$305.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 16&quot; Seamless Bronde Balayage Clip-Ins (160g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="brown" data-color="neutral-brown" data-price="315" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-neutral-brown.webp" width="510" height="680" alt="Neutral Brown hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Seamless Neutral Brown Clip-Ins (180g)</a></h3>
+            <p class="product-card__price">$315.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Seamless Neutral Brown Clip-Ins (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="brown dimensional" data-color="dimensional-rooted-light-bronde" data-price="360" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-light-bronde.webp" width="510" height="680" alt="Dimensional Rooted Light Bronde hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <span class="badge">New</span>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Seamless Dimensional Rooted Light Bronde Clip-Ins (180g)</a></h3>
+            <p class="product-card__price">$360.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Seamless Dimensional Rooted Light Bronde Clip-Ins (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="12" data-shade="brown" data-color="neutral-brown" data-price="205" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-neutral-brown.webp" width="510" height="680" alt="Neutral Brown hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">12&quot; Seamless Neutral Brown Clip-Ins (150g)</a></h3>
+            <p class="product-card__price">$205.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 12&quot; Seamless Neutral Brown Clip-Ins (150g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="balayage brown" data-color="bronde-balayage" data-price="360" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-bronde-balayage.webp" width="510" height="680" alt="Bronde Balayage hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Seamless Bronde Balayage Clip-Ins (180g)</a></h3>
+            <p class="product-card__price">$360.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Seamless Bronde Balayage Clip-Ins (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="16" data-shade="blonde dimensional" data-color="dimensional-caramel-honey-blonde-root-melt" data-price="305" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-honey-melt.webp" width="510" height="680" alt="Dimensional Caramel Honey Blonde Root Melt hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">16&quot; Seamless Dimensional Caramel Honey Blonde Root Melt Clip-Ins (160g)</a></h3>
+            <p class="product-card__price">$305.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 16&quot; Seamless Dimensional Caramel Honey Blonde Root Melt Clip-Ins (160g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="24" data-shade="brown dimensional" data-color="dimensional-rooted-espresso-brown" data-price="565" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-espresso.webp" width="510" height="680" alt="Dimensional Rooted Espresso Brown hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">24&quot; Seamless Dimensional Rooted Espresso Brown Clip-Ins (240g)</a></h3>
+            <p class="product-card__price">$565.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 24&quot; Seamless Dimensional Rooted Espresso Brown Clip-Ins (240g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="12" data-shade="balayage blonde" data-color="beige-blonde-balayage" data-price="240" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-beige-balayage.webp" width="510" height="680" alt="Beige Blonde Balayage hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">12&quot; Seamless Beige Blonde Balayage Clip-Ins (150g)</a></h3>
+            <p class="product-card__price">$240.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 12&quot; Seamless Beige Blonde Balayage Clip-Ins (150g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="16" data-shade="balayage brown" data-color="chocolate-brown-balayage" data-price="305" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-chocolate-balayage.webp" width="510" height="680" alt="Chocolate Brown Balayage hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">16&quot; Seamless Chocolate Brown Balayage Clip-Ins (160g)</a></h3>
+            <p class="product-card__price">$305.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 16&quot; Seamless Chocolate Brown Balayage Clip-Ins (160g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="24" data-shade="black" data-color="off-black" data-price="500" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-off-black.webp" width="510" height="680" alt="Off Black hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-black.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <span class="badge">New Length</span>
+            <h3 class="product-card__title"><a href="product.html">24&quot; Seamless Off Black Clip-Ins (240g)</a></h3>
+            <p class="product-card__price">$500.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 24&quot; Seamless Off Black Clip-Ins (240g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="12" data-shade="brown" data-color="medium-natural-brown" data-price="205" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-natural-brown.webp" width="510" height="680" alt="Medium Natural Brown hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <span class="badge">New Color</span>
+            <h3 class="product-card__title"><a href="product.html">12&quot; Seamless Medium Natural Brown Clip-Ins (150g)</a></h3>
+            <p class="product-card__price">$205.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 12&quot; Seamless Medium Natural Brown Clip-Ins (150g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="blonde dimensional" data-color="dimensional-caramel-honey-blonde-root-melt" data-price="360" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-honey-melt.webp" width="510" height="680" alt="Dimensional Caramel Honey Blonde Root Melt hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Seamless Dimensional Caramel Honey Blonde Root Melt Clip-Ins (180g)</a></h3>
+            <p class="product-card__price">$360.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Seamless Dimensional Caramel Honey Blonde Root Melt Clip-Ins (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="16" data-shade="brown" data-color="chocolate-brown" data-price="260" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-chocolate-brown.webp" width="510" height="680" alt="Chocolate Brown hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">16&quot; Seamless Chocolate Brown Clip-Ins (160g)</a></h3>
+            <p class="product-card__price">$260.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 16&quot; Seamless Chocolate Brown Clip-Ins (160g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="blonde" data-color="platinum-blonde" data-price="335" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-platinum.webp" width="510" height="680" alt="Platinum Blonde hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Seamless Platinum Blonde Clip-Ins (180g)</a></h3>
+            <p class="product-card__price">$335.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Seamless Platinum Blonde Clip-Ins (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="brown dimensional" data-color="dimensional-rooted-espresso-brown" data-price="360" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-espresso.webp" width="510" height="680" alt="Dimensional Rooted Espresso Brown hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <span class="badge">New</span>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Seamless Dimensional Rooted Espresso Brown Clip-Ins (180g)</a></h3>
+            <p class="product-card__price">$360.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Seamless Dimensional Rooted Espresso Brown Clip-Ins (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="brown" data-color="chestnut-brown" data-price="315" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-chestnut.webp" width="510" height="680" alt="Chestnut Brown hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Seamless Chestnut Brown Clip-Ins (180g)</a></h3>
+            <p class="product-card__price">$315.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Seamless Chestnut Brown Clip-Ins (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="16" data-shade="brown" data-color="medium-natural-brown" data-price="260" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-natural-brown.webp" width="510" height="680" alt="Medium Natural Brown hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <span class="badge">New Color</span>
+            <h3 class="product-card__title"><a href="product.html">16&quot; Seamless Medium Natural Brown Clip-Ins (160g)</a></h3>
+            <p class="product-card__price">$260.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 16&quot; Seamless Medium Natural Brown Clip-Ins (160g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="16" data-shade="brown" data-color="neutral-brown" data-price="260" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-neutral-brown.webp" width="510" height="680" alt="Neutral Brown hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">16&quot; Seamless Neutral Brown Clip-Ins (160g)</a></h3>
+            <p class="product-card__price">$260.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 16&quot; Seamless Neutral Brown Clip-Ins (160g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="16" data-shade="balayage brown" data-color="mocha-brown-balayage" data-price="305" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-mocha-balayage.webp" width="510" height="680" alt="Mocha Brown Balayage hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">16&quot; Seamless Mocha Brown Balayage Clip-Ins (160g)</a></h3>
+            <p class="product-card__price">$305.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 16&quot; Seamless Mocha Brown Balayage Clip-Ins (160g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="24" data-shade="brown" data-color="dark-brown" data-price="500" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-dark-brown.webp" width="510" height="680" alt="Dark Brown hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <span class="badge">New Length</span>
+            <h3 class="product-card__title"><a href="product.html">24&quot; Seamless Dark Brown Clip-Ins (240g)</a></h3>
+            <p class="product-card__price">$500.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 24&quot; Seamless Dark Brown Clip-Ins (240g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="blonde dimensional" data-color="dimensional-natural-blonde" data-price="360" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-natural-blonde.webp" width="510" height="680" alt="Dimensional Natural Blonde hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Seamless Dimensional Natural Blonde Clip-Ins (180g)</a></h3>
+            <p class="product-card__price">$360.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Seamless Dimensional Natural Blonde Clip-Ins (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="12" data-shade="brown dimensional" data-color="dimensional-rooted-light-bronde" data-price="240" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-light-bronde.webp" width="510" height="680" alt="Dimensional Rooted Light Bronde hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <span class="badge">New</span>
+            <h3 class="product-card__title"><a href="product.html">12&quot; Seamless Dimensional Rooted Light Bronde Clip-Ins (150g)</a></h3>
+            <p class="product-card__price">$240.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 12&quot; Seamless Dimensional Rooted Light Bronde Clip-Ins (150g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="24" data-shade="brown" data-color="chocolate-brown" data-price="500" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-chocolate-brown.webp" width="510" height="680" alt="Chocolate Brown hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <span class="badge">New Length</span>
+            <h3 class="product-card__title"><a href="product.html">24&quot; Seamless Chocolate Brown Clip-Ins (240g)</a></h3>
+            <p class="product-card__price">$500.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 24&quot; Seamless Chocolate Brown Clip-Ins (240g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="black" data-color="jet-black" data-price="315" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-jet-black.webp" width="510" height="680" alt="Jet Black hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-black.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Seamless Jet Black Clip-Ins (180g)</a></h3>
+            <p class="product-card__price">$315.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Seamless Jet Black Clip-Ins (180g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="16" data-shade="blonde dimensional" data-color="dimensional-beige-blonde" data-price="305" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-beige-blonde.webp" width="510" height="680" alt="Dimensional Beige Blonde hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">16&quot; Seamless Dimensional Beige Blonde Clip-Ins (160g)</a></h3>
+            <p class="product-card__price">$305.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 16&quot; Seamless Dimensional Beige Blonde Clip-Ins (160g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="24" data-shade="brown" data-color="mocha-brown" data-price="500" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-mocha-brown.webp" width="510" height="680" alt="Mocha Brown hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <span class="badge">New Length</span>
+            <h3 class="product-card__title"><a href="product.html">24&quot; Seamless Mocha Brown Clip-Ins (240g)</a></h3>
+            <p class="product-card__price">$500.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 24&quot; Seamless Mocha Brown Clip-Ins (240g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="16" data-shade="balayage blonde" data-color="beige-blonde-balayage" data-price="305" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-beige-balayage.webp" width="510" height="680" alt="Beige Blonde Balayage hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">16&quot; Seamless Beige Blonde Balayage Clip-Ins (160g)</a></h3>
+            <p class="product-card__price">$305.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 16&quot; Seamless Beige Blonde Balayage Clip-Ins (160g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="12" data-shade="blonde" data-color="platinum-blonde" data-price="220" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-platinum.webp" width="510" height="680" alt="Platinum Blonde hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">12&quot; Seamless Platinum Blonde Clip-Ins (150g)</a></h3>
+            <p class="product-card__price">$220.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 12&quot; Seamless Platinum Blonde Clip-Ins (150g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="16" data-shade="black" data-color="jet-black" data-price="260" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-jet-black.webp" width="510" height="680" alt="Jet Black hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-black.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">16&quot; Seamless Jet Black Clip-Ins (160g)</a></h3>
+            <p class="product-card__price">$260.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 16&quot; Seamless Jet Black Clip-Ins (160g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="24" data-shade="red" data-color="natural-red" data-price="535" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-natural-red.webp" width="510" height="680" alt="Natural Red hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-red.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <span class="badge">New Length</span>
+            <h3 class="product-card__title"><a href="product.html">24&quot; Seamless Natural Red Clip-Ins (240g)</a></h3>
+            <p class="product-card__price">$535.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 24&quot; Seamless Natural Red Clip-Ins (240g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="12" data-shade="blonde dimensional" data-color="dimensional-beige-blonde" data-price="240" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-beige-blonde.webp" width="510" height="680" alt="Dimensional Beige Blonde hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">12&quot; Seamless Dimensional Beige Blonde Clip-Ins (150g)</a></h3>
+            <p class="product-card__price">$240.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 12&quot; Seamless Dimensional Beige Blonde Clip-Ins (150g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="12" data-shade="balayage brown" data-color="mocha-brown-balayage" data-price="240" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-mocha-balayage.webp" width="510" height="680" alt="Mocha Brown Balayage hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <h3 class="product-card__title"><a href="product.html">12&quot; Seamless Mocha Brown Balayage Clip-Ins (150g)</a></h3>
+            <p class="product-card__price">$240.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 12&quot; Seamless Mocha Brown Balayage Clip-Ins (150g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="24" data-shade="brown" data-color="medium-natural-brown" data-price="500" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-natural-brown.webp" width="510" height="680" alt="Medium Natural Brown hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <span class="badge">New</span>
+            <h3 class="product-card__title"><a href="product.html">24&quot; Seamless Medium Natural Brown Clip-Ins (240g)</a></h3>
+            <p class="product-card__price">$500.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 24&quot; Seamless Medium Natural Brown Clip-Ins (240g)">Quick View</button>
+          </li>
+          <li class="product-card" data-length="20" data-shade="brown dimensional" data-color="dimensional-rooted-honey-espresso" data-price="360" data-keywords="hair extensions">
+            <a class="product-card__media" href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-honey-espresso.webp" width="510" height="680" alt="Dimensional Rooted Honey Espresso hair" loading="lazy"><img class="product-card__hover" src="assets/images/weft-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+            <span class="badge">New</span>
+            <h3 class="product-card__title"><a href="product.html">20&quot; Seamless Dimensional Rooted Honey Espresso Clip-Ins (180g)</a></h3>
+            <p class="product-card__price">$360.00</p>
+            <button class="product-card__quick" type="button" data-quick-view aria-label="Quick view: 20&quot; Seamless Dimensional Rooted Honey Espresso Clip-Ins (180g)">Quick View</button>
+          </li>
+        </ul>
+        <p class="product-grid__empty" hidden>Nothing found. Try another word or clear the filters. <button type="button" data-clear>Clear all filters</button></p>
+
+        <!-- search page: collection.js builds the page buttons -->
+        <nav class="pagination" aria-label="Pages"></nav>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========== QUICK VIEW ========== -->
+  <dialog class="quick-view" aria-labelledby="quick-view-title">
+    <button class="quick-view__close" type="button" data-close aria-label="Close quick view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <div class="quick-view__inner" data-item>
+      <img src="assets/images/swatch-off-black.webp" width="510" height="680" alt="">
+      <div class="quick-view__copy">
+        <h3 id="quick-view-title"></h3>
+        <p class="quick-view__price"></p>
+        <a class="quick-view__link" href="product.html">View Product Details <svg viewBox="0 0 14 12" aria-hidden="true"><path d="M1 6h12M8 1l5 5-5 5"/></svg></a>
+        <!-- Sample text: with real products, load each product's own description here -->
+        <p class="quick-view__text" id="quick-view-text">Thin silicone wefts lie flat at the root and blend into fine to medium hair without bulk. Each set comes ready to wear, so you can clip it in within minutes, style it with your own hair, and take it out just as easily at the end of the day.</p>
+        <button class="quick-view__more" type="button" aria-expanded="false" aria-controls="quick-view-text">Read more</button>
+        <button class="quick-view__add" type="button" data-add>Add To Bag</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer__main">
+      <div class="footer__signup">
+        <h2>Sign up to our <em>newsletter</em> to be the first to access new products and expert advice</h2>
+
+        <!-- Set "action" to your email service's form address. Until then the form shows a reminder. -->
+        <form class="signup" action="#" method="post" novalidate data-signup>
+          <label class="visually-hidden" for="su-name">First name</label>
+          <input id="su-name" name="first_name" type="text" placeholder="First name" autocomplete="given-name">
+
+          <label class="visually-hidden" for="su-email">E-mail address</label>
+          <div class="signup__field">
+            <input id="su-email" name="email" type="email" placeholder="E-mail address" autocomplete="email" required>
+          </div>
+
+          <div class="signup__phone">
+            <svg class="flag" viewBox="0 0 38 26" aria-hidden="true"><path fill="#fff" d="M0 0h38v26H0z"/><path stroke="#b22234" stroke-width="2" d="M0 1h38M0 5h38M0 9h38M0 13h38M0 17h38M0 21h38M0 25h38"/><path fill="#3c3b6e" d="M0 0h17v14H0z"/></svg>
+            <label class="visually-hidden" for="su-code">Country code</label>
+            <select id="su-code" name="country_code" autocomplete="tel-country-code">
+              <option value="+1">US +1</option><option value="+44">UK +44</option><option value="+61">AU +61</option>
+            </select>
+            <label class="visually-hidden" for="su-phone">Phone number</label>
+            <input id="su-phone" name="phone" type="tel" placeholder="Phone Number" autocomplete="tel-national">
+          </div>
+
+          <label class="signup__label" for="su-type">I am a</label>
+          <div class="signup__field">
+            <select id="su-type" name="customer_type" required>
+              <option value="">Select an option...</option><option>Customer</option><option>Hair stylist</option><option>Salon owner</option>
+            </select>
+          </div>
+
+          <button type="submit">Subscribe</button>
+          <p class="signup__status" role="status"></p>
+          <p class="signup__legal">By submitting this form you agree to receive marketing emails and texts from Your Brand. Replace this text with your own consent wording. See our <a href="#">Privacy Policy</a> &amp; <a href="#">Terms</a>. You can unsubscribe at any time.</p>
+        </form>
+      </div>
+
+        <nav class="footer__col" aria-label="Your Brand">
+          <h2><button type="button" aria-expanded="false" aria-controls="footer-links-1">Your Brand</button></h2>
+          <ul id="footer-links-1">
+            <li><a href="our-story.html">Our Story</a></li>
+            <li><a href="factory.html">Our Factory</a></li>
+            <li><a href="#">CA Transparency</a></li>
+            <li><a href="hair-extensions-101.html">Hair Extensions 101</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Need Help?">
+          <h2><button type="button" aria-expanded="false" aria-controls="footer-links-2">Need Help?</button></h2>
+          <ul id="footer-links-2">
+            <li><a href="#">My Account</a></li>
+            <li><a href="contact.html">Help &amp; Support</a></li>
+            <li><a href="#">Help Me Choose (Quiz)</a></li>
+            <li><a href="return-policy.html">Exchanges, Returns &amp; Refunds</a></li>
+            <li><a href="#">Order Status</a></li>
+            <li><a href="payments-pricing.html">Payments &amp; Pricing</a></li>
+            <li><a href="#">Current Promotions</a></li>
+            <li><a href="#">Shipping &amp; Delivery</a></li>
+            <li><a href="text-a-stylist.html">Text a Hair Stylist</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Why Your Brand">
+          <h2><button type="button" aria-expanded="false" aria-controls="footer-links-3">Why Your Brand</button></h2>
+          <ul id="footer-links-3">
+            <li><a href="our-story.html">Why Your Brand?</a></li>
+            <li><a href="remy-clip-ins.html">100% Remy Hair</a></li>
+            <li><a href="#">Shipping Worldwide</a></li>
+            <li><a href="#">Helpful Hair Tutorials</a></li>
+            <li><a href="#">Give $25, Get $25</a></li>
+            <li><a href="#">Hair Recycling Program</a></li>
+          </ul>
+        </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <ul class="footer__social">
+        <li><a href="https://www.facebook.com/shopify" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 22v-8.5h2.9l.5-3.6H14V7.8c0-1 .4-1.7 1.8-1.7h1.7V2.9C17 2.8 16 2.7 15 2.7c-2.8 0-4.6 1.6-4.6 4.6v2.6H7.3v3.6h3.1V22z"/></svg></a></li>
+        <li><a href="https://www.instagram.com/shopify" aria-label="Instagram"><svg class="is-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5"/><circle cx="12" cy="12" r="4.2"/><path d="M17 7h.01"/></svg></a></li>
+        <li><a href="https://www.youtube.com/shopify" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 4h16a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zm5.5 4.5v7l6.5-3.5z"/></svg></a></li>
+        <li><a href="https://www.tiktok.com/@shopify" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2.5h3.3c.3 2.4 1.7 4 4.2 4.2v3.3c-1.6 0-3-.5-4.2-1.3v6.6a6 6 0 1 1-6-6h.8v3.5a2.6 2.6 0 1 0 1.9 2.5z"/></svg></a></li>
+      </ul>
+
+      <div class="footer__country">
+        <svg class="flag" viewBox="0 0 38 26" aria-hidden="true"><path fill="#fff" d="M0 0h38v26H0z"/><path stroke="#b22234" stroke-width="2" d="M0 1h38M0 5h38M0 9h38M0 13h38M0 17h38M0 21h38M0 25h38"/><path fill="#3c3b6e" d="M0 0h17v14H0z"/></svg>
+        <label class="visually-hidden" for="country">Country and currency</label>
+        <select id="country"><option>United States (USD $)</option><option>United Kingdom (GBP &pound;)</option><option>Canada (CAD $)</option></select>
+      </div>
+
+      <p>Copyright &copy; <span data-year>2026</span>, Your Brand. All Rights Reserved.</p>
+      <ul class="footer__policies">
+        <li><a href="#">Privacy Policy</a></li><li><a href="#">Cookie Policy</a></li><li><a href="#">Terms and Conditions</a></li><li><a href="#">California Supply Chain Transparency Act</a></li><li><a href="#">Accessibility</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ========== SEARCH DRAWER ========== -->
+  <dialog class="drawer drawer--search" id="search-drawer" aria-label="Search">
+    <button class="drawer__close" type="button" data-close aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <!-- Opens search.html?q=... -->
+    <form class="search" role="search" action="search.html" method="get">
+      <button type="submit" aria-label="Search"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.2" cy="7.2" r="5.4"/><path d="m11.2 11.2 5.3 5.3"/></svg></button>
+      <label class="visually-hidden" for="search-input">Search products</label>
+      <input id="search-input" type="search" name="q" placeholder="Search Hair Extensions/Accessories" autocomplete="off" required>
+    </form>
+  </dialog>
+
+  <!-- ========== BAG DRAWER ========== -->
+  <dialog class="drawer drawer--bag" id="bag-drawer" aria-labelledby="bag-title">
+    <div class="bag__scroll">
+      <h2 id="bag-title">My Bag</h2>
+      <button class="drawer__close" type="button" data-close aria-label="Close bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <ul class="bag__items"></ul>
+      <p class="bag__empty">Your bag is empty. <a href="collection.html">Shop hair extensions</a></p>
+          <section class="bag__row" aria-labelledby="bag-row-1">
+            <h3 id="bag-row-1">You May Also Like</h3>
+            <div class="swiper bag__slider">
+              <div class="swiper-wrapper">
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-neutral-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Neutral Brown Clip-Ins (180g)</a></h4>
+                <p>$315.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Neutral Brown Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-dark-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Dark Brown Clip-Ins (180g)</a></h4>
+                <p>$315.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Dark Brown Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-bronde-balayage.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Bronde Balayage Clip-Ins (180g)</a></h4>
+                <p>$360.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Bronde Balayage Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-mocha-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Mocha Brown Clip-Ins (180g)</a></h4>
+                <p>$315.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Mocha Brown Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-cream-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Dimensional Cream Blonde Clip-Ins (180g)</a></h4>
+                <p>$360.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Dimensional Cream Blonde Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-chocolate-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Chocolate Brown Clip-Ins (180g)</a></h4>
+                <p>$315.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Chocolate Brown Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              </div>
+              <div class="swiper-scrollbar bag__scrollbar"></div>
+            </div>
+          </section>
+          <section class="bag__row" aria-labelledby="bag-row-2">
+            <h3 id="bag-row-2">Pairs With</h3>
+            <div class="swiper bag__slider">
+              <div class="swiper-wrapper">
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-bag.webp" width="340" height="450" alt="" loading="lazy"></a>
+                <h4><a href="product.html">Hair Extension Carrier</a></h4>
+                <p>$35.00</p>
+                <button type="button" data-add aria-label="Add to cart: Hair Extension Carrier">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-brush.webp" width="340" height="450" alt="" loading="lazy"></a>
+                <h4><a href="product.html">Detangling Brush</a></h4>
+                <p>$25.00</p>
+                <button type="button" data-add aria-label="Add to cart: Detangling Brush">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-ties.webp" width="340" height="450" alt="" loading="lazy"></a>
+                <h4><a href="product.html">Hair Ties, Set of 3</a></h4>
+                <p>$12.00</p>
+                <button type="button" data-add aria-label="Add to cart: Hair Ties, Set of 3">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-wood.webp" width="340" height="450" alt="" loading="lazy"></a>
+                <h4><a href="product.html">Wooden Brush</a></h4>
+                <p>$30.00</p>
+                <button type="button" data-add aria-label="Add to cart: Wooden Brush">Add To Cart</button>
+              </article>
+              </div>
+              <div class="swiper-scrollbar bag__scrollbar"></div>
+            </div>
+          </section>
+    </div>
+
+    <div class="bag__footer">
+      <!-- Optional paid extra. It is off until the customer turns it on; data-price is the cost in dollars. -->
+      <label class="protection">
+        <svg viewBox="0 0 50 56" aria-hidden="true"><path fill="#2a3349" d="M25 0 50 8v24c0 12-11 19-25 24C11 51 0 44 0 32V8z"/><path fill="none" stroke="#fff" stroke-width="5" d="m14 28 8 8 15-17"/></svg>
+        <span class="protection__copy"><strong>Shipping Protection</strong><span>Protection against loss, theft, or damage in transit.</span></span>
+        <span class="protection__side"><span>$6.20</span><input type="checkbox" role="switch" data-protection data-price="6.20" aria-label="Add shipping protection for $6.20"></span>
+      </label>
+      <a class="protection__terms" href="#">Terms and Conditions</a>
+      <p class="bag__total" role="status"><span>Subtotal</span> <span data-subtotal>$0.00</span></p>
+      <div class="bag__buttons"><a href="cart.html">View Bag</a><a href="#">Checkout</a></div>
+    </div>
+  </dialog>
+
+  <!-- ========== FLOATING SIDE TAB ========== -->
+  <button class="side-tab" type="button" aria-expanded="false" aria-controls="stylist-card">Text a Hair Stylist</button>
+  <!-- Opens from the tab. data-auto opens it once per visit on larger screens; remove data-auto to stop that. -->
+  <section class="stylist-card" id="stylist-card" aria-labelledby="stylist-title" data-auto hidden>
+    <button class="stylist-card__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <h2 id="stylist-title">Find what&rsquo;s right for you</h2>
+    <p>Text one of our hair stylists for personalized recommendations.</p>
+    <div><button class="stylist-card__later" type="button">Not Now</button><a href="text-a-stylist.html">Get Started</a></div>
+  </section>
+
+  <!-- ========== HELP BUTTON ========== -->
+  <a class="help-button" href="contact.html" aria-label="Get help">?</a>
+
+  <script src="assets/vendor/swiper-bundle.min.js"></script>
+  <script src="assets/js/bag.js"></script>
+  <script src="assets/js/script.js"></script>
+  <script src="assets/js/collection.js"></script>
+</body>
+</html>

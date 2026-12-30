@@ -13,7 +13,8 @@
   var empty = root.querySelector(".product-grid__empty");
   var pagination = root.querySelector(".pagination");
   var sorts = root.querySelectorAll("[data-sort]");
-  var query = "";
+  var pageSize = Number(grid.dataset.pageSize) || 0; // only on search.html
+  var page = 1;
 
   /* ---------- Filters: options in one group are "or", groups are "and" ---------- */
   function applyFilters() {
@@ -24,6 +25,7 @@
 
     var groups = Object.keys(active);
     var shown = 0;
+    page = 1;
 
     cards.forEach(function (card) {
       var match = groups.every(function (name) {
@@ -31,6 +33,7 @@
         return active[name].some(function (value) { return values.indexOf(value) !== -1; });
       });
       card.hidden = !match;
+      card.dataset.match = match ? "1" : "";
       if (match) shown += 1;
     });
 
@@ -39,7 +42,40 @@
       counter.textContent = count + (count === 1 ? " product" : " products");
     });
     empty.hidden = shown > 0;
-    pagination.hidden = groups.length > 0 || Boolean(query);
+    if (pageSize) showPage(); else pagination.hidden = groups.length > 0;
+  }
+
+  /* ---------- Page buttons on the search page ---------- */
+  function showPage() {
+    var matches = Array.from(grid.children).filter(function (card) { return card.dataset.match; });
+    var pages = Math.ceil(matches.length / pageSize);
+
+    matches.forEach(function (card, index) {
+      card.hidden = Math.floor(index / pageSize) !== page - 1;
+    });
+
+    pagination.hidden = pages < 2;
+    pagination.replaceChildren();
+    for (var number = 1; number <= pages; number += 1) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.textContent = number;
+      button.dataset.page = number;
+      button.setAttribute("aria-label", "Page " + number);
+      if (number === page) button.setAttribute("aria-current", "page");
+      pagination.appendChild(button);
+    }
+  }
+
+  if (pageSize) {
+    pagination.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-page]");
+      if (!button) return;
+      page = Number(button.dataset.page);
+      showPage();
+      root.scrollIntoView();
+      pagination.querySelector('[aria-current="page"]').focus({ preventScroll: true });
+    });
   }
 
   form.addEventListener("change", function (event) {
@@ -65,6 +101,7 @@
     var sorted = order ? cards.slice().sort(order) : cards;
     sorted.forEach(function (card) { grid.appendChild(card); });
     sorts.forEach(function (select) { select.value = value; });
+    if (pageSize) { page = 1; showPage(); }
   }
 
   sorts.forEach(function (select) {
@@ -143,7 +180,7 @@
     preview.src = image.getAttribute("src");
     preview.alt = image.alt;
     dialog.querySelector("h3").textContent = title(card);
-    dialog.querySelector(".quick-view__price").textContent = card.querySelector(".product-card__price").textContent;
+    dialog.querySelector(".quick-view__price").textContent = (card.querySelector(".product-card__price ins") || card.querySelector(".product-card__price")).textContent;
     dialog.querySelector(".quick-view__link").href = card.querySelector(".product-card__title a").href;
     expand(false);
     dialog.showModal();
@@ -153,27 +190,31 @@
     expand(readMore.getAttribute("aria-expanded") !== "true");
   });
 
-  /* ---------- Search: collection.html?q=words ---------- */
-  query = (new URLSearchParams(location.search).get("q") || "").trim();
+  /* ---------- Search page: search.html?q=words ---------- */
+  var heading = document.querySelector("[data-search-title]");
 
-  if (query) {
+  if (heading) {
+    var query = (new URLSearchParams(location.search).get("q") || "").trim();
     var words = query.toLowerCase().split(/\s+/);
+
     cards = cards.filter(function (card) {
-      var name = title(card).toLowerCase();
-      var match = words.every(function (word) { return name.indexOf(word) !== -1; });
+      var text = (title(card) + " " + card.dataset.keywords).toLowerCase();
+      var match = words.every(function (word) { return text.indexOf(word) !== -1; });
       if (!match) card.remove();
       return match;
     });
-    var note = root.querySelector(".search-note");
-    note.querySelector("span").textContent = query;
-    note.hidden = false;
     total = cards.length;
     applyFilters();
-    pagination.hidden = true;
+
+    if (query) {
+      heading.textContent = total + (total === 1 ? " result" : " results") + " for \u201c" + query + "\u201d";
+      document.title = "Search: " + query + " | " + document.title.split(" | ").pop();
+      document.getElementById("search-input").value = query;
+    }
   }
 
   /* ---------- Our picks slider ---------- */
-  if (window.Swiper) {
+  if (window.Swiper && document.querySelector(".picks__slider")) {
     new Swiper(".picks__slider", {
       slidesPerView: "auto",
       speed: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 450,

@@ -33,6 +33,7 @@
    3. BASE
    ========================================================== */
 *, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--header-height) + 40px); } /* keeps targets clear of the sticky header */
 body, h1, h2, h3, p, ul { margin: 0; }
 ul { padding: 0; list-style: none; }
 body { font-family: var(--font-body); color: var(--color-text); background: var(--color-bg); -webkit-font-smoothing: antialiased; }
@@ -79,6 +80,7 @@ img, svg { display: block; }
 .nav__item { position: relative; }
 .nav__sub { position: absolute; top: 100%; left: -20px; min-width: 260px; padding: 12px 20px 16px; visibility: hidden; opacity: 0; background: #fff; border: 1px solid #e4e7e8; transition: opacity .2s ease, visibility .2s; }
 .nav__item:hover .nav__sub, .nav__item:focus-within .nav__sub { visibility: visible; opacity: 1; }
+.nav__more { display: none; }
 
 .header__icons { display: flex; justify-self: end; gap: 12px; margin-right: -6px; }
 .icon-btn { position: relative; display: grid; place-items: center; width: 30px; height: 40px; }
@@ -500,7 +502,12 @@ html:has(dialog[open]) { overflow: hidden; }
   .nav__list { flex-direction: column; gap: 0; }
   .nav__list a { padding: 16px 0; font-size: 18px; border-bottom: 1px solid #e4e7e8; }
   .nav__list a::after { display: none; }
-  .nav__sub, .menu-open .nav__sub { position: static; padding: 0 0 0 20px; visibility: inherit; opacity: 1; border: 0; transition: none; }
+  .nav__more { position: absolute; top: 0; right: 0; display: block; width: 52px; height: 52px; }
+  .nav__more::before, .nav__more::after { content: ""; position: absolute; top: 25px; right: 6px; width: 14px; height: 1.5px; background: #000; transition: transform .2s ease; }
+  .nav__more::after { transform: rotate(90deg); }
+  .nav__more[aria-expanded="true"]::after { transform: none; }
+  .nav__sub, .menu-open .nav__sub { position: static; display: none; padding: 0 0 0 20px; visibility: inherit; opacity: 1; border: 0; transition: none; }
+  .nav__more[aria-expanded="true"] + .nav__sub { display: block; }
   .nav__sub a { padding: 12px 0; font-size: 16px; }
 }
 

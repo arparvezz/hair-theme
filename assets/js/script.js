@@ -150,10 +150,7 @@
     });
   });
 
-  /* ---------- Newsletter form ---------- */
-  var signup = document.querySelector("[data-signup]");
-  var signupStatus = signup.querySelector(".signup__status");
-
+  /* ---------- Forms: newsletter, offer and contact form ---------- */
   function showError(field) {
     var wrap = field.closest(".signup__field");
     var old = wrap.querySelector(".signup__error");
@@ -174,21 +171,25 @@
     return true;
   }
 
-  signup.addEventListener("submit", function (event) {
-    var invalid = Array.from(signup.querySelectorAll("[required]")).filter(showError);
-    signupStatus.textContent = "";
+  document.querySelectorAll("[data-signup]").forEach(function (form) {
+    var status = form.querySelector(".signup__status");
 
-    if (invalid.length) {
-      event.preventDefault();
-      invalid[0].focus();
-    } else if (signup.getAttribute("action") === "#") {
-      event.preventDefault();
-      signupStatus.textContent = "This form is not connected yet. Set its action in index.html.";
-    }
-  });
+    form.addEventListener("submit", function (event) {
+      var invalid = Array.from(form.querySelectorAll("[required]")).filter(showError);
+      status.textContent = "";
 
-  signup.addEventListener("change", function (event) {
-    if (event.target.required && event.target.getAttribute("aria-invalid") === "true") showError(event.target);
+      if (invalid.length) {
+        event.preventDefault();
+        invalid[0].focus();
+      } else if (form.getAttribute("action") === "#") {
+        event.preventDefault();
+        status.textContent = "This form is not connected yet. Set its action in the HTML.";
+      }
+    });
+
+    form.addEventListener("change", function (event) {
+      if (event.target.required && event.target.getAttribute("aria-invalid") === "true") showError(event.target);
+    });
   });
 
   document.querySelector("[data-year]").textContent = new Date().getFullYear();
@@ -251,6 +252,12 @@
 
   nav.addEventListener("click", function (event) {
     if (event.target.closest("a")) setMenu(false);
+  });
+
+  nav.querySelectorAll(".nav__more").forEach(function (button) {
+    button.addEventListener("click", function () {
+      button.setAttribute("aria-expanded", String(button.getAttribute("aria-expanded") !== "true"));
+    });
   });
 
   window.matchMedia("(min-width: 1100px)").addEventListener("change", function (event) {
