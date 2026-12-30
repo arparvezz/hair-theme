@@ -72,9 +72,9 @@
   <main id="main">
     <!-- ========== HERO ========== -->
     <section class="hero" aria-labelledby="hero-title">
-      <!-- HERO IMAGE: desktop 2400x954, mobile 1080x1440 -->
+      <!-- HERO IMAGE: desktop 2400x954, mobile 1080x1462 -->
       <picture class="hero__media">
-        <source media="(max-width: 767px)" srcset="assets/images/hero-mobile.webp" width="1080" height="1440">
+        <source media="(max-width: 767px)" srcset="assets/images/hero-mobile.webp" width="1080" height="1462">
         <img src="assets/images/hero-desktop.webp" width="2400" height="954" alt="Gift boxes with satin ribbons in the snow" fetchpriority="high">
       </picture>
 
@@ -194,12 +194,15 @@
     <!-- ========== STATS ==========
          Replace every 00% with results from your own customer survey before going live. -->
     <section class="stats" aria-label="Customer survey results">
-      <ul class="stats__list">
-        <li><strong class="stats__number">00%</strong><span>of customers find that our extensions <strong>blend well</strong> with their natural hair</span></li>
-        <li><strong class="stats__number">00%</strong><span>of customers report that our extensions provide a <strong>natural look</strong></span></li>
-        <li><strong class="stats__number">00%</strong><span>of customers agree that our extensions feel <strong>lightweight</strong> when worn</span></li>
-        <li><strong class="stats__number">00%</strong><span>overall <strong>satisfaction rate</strong> regarding the overall quality of our extensions</span></li>
-      </ul>
+      <div class="swiper stats__slider">
+        <ul class="swiper-wrapper stats__list">
+          <li class="swiper-slide"><strong class="stats__number">00%</strong><span>of customers find that our extensions <strong>blend well</strong> with their natural hair</span></li>
+          <li class="swiper-slide"><strong class="stats__number">00%</strong><span>of customers report that our extensions provide a <strong>natural look</strong></span></li>
+          <li class="swiper-slide"><strong class="stats__number">00%</strong><span>of customers agree that our extensions feel <strong>lightweight</strong> when worn</span></li>
+          <li class="swiper-slide"><strong class="stats__number">00%</strong><span>overall <strong>satisfaction rate</strong> regarding the overall quality of our extensions</span></li>
+        </ul>
+        <div class="stats__dots"></div>
+      </div>
       <p class="stats__note">*Add your own survey source here, for example the number of verified customers asked.</p>
     </section>
 
@@ -354,7 +357,7 @@
 
       <div class="shade" id="panel-black" role="tabpanel" aria-labelledby="tab-black" hidden>
         <div class="shade__copy">
-          <h3>Find your right shade of black</h3>
+          <h3>Find your <span class="hide-mobile">right shade of</span><span class="show-mobile">perfect</span> black</h3>
           <p>From soft natural black to deep jet, find a black shade that works for you.</p>
           <a class="btn btn--light" href="#">Shop Black Shades</a>
         </div>
@@ -367,7 +370,7 @@
       </div>
       <div class="shade" id="panel-brown" role="tabpanel" aria-labelledby="tab-brown" hidden>
         <div class="shade__copy">
-          <h3>Find your right shade of brown</h3>
+          <h3>Find your <span class="hide-mobile">right shade of</span><span class="show-mobile">perfect</span> brown</h3>
           <p>From light chestnut to rich espresso, find a brown shade that works for you.</p>
           <a class="btn btn--light" href="#">Shop Brown Shades</a>
         </div>
@@ -380,7 +383,7 @@
       </div>
       <div class="shade" id="panel-blonde" role="tabpanel" aria-labelledby="tab-blonde">
         <div class="shade__copy">
-          <h3>Find your right shade of blonde</h3>
+          <h3>Find your <span class="hide-mobile">right shade of</span><span class="show-mobile">perfect</span> blonde</h3>
           <p>From cool and creamy to warm and dimensional, find a blonde shade that works for you.</p>
           <a class="btn btn--light" href="#">Shop Blonde Shades</a>
         </div>
@@ -393,7 +396,7 @@
       </div>
       <div class="shade" id="panel-red" role="tabpanel" aria-labelledby="tab-red" hidden>
         <div class="shade__copy">
-          <h3>Find your right shade of red</h3>
+          <h3>Find your <span class="hide-mobile">right shade of</span><span class="show-mobile">perfect</span> red</h3>
           <p>From bright copper to deep auburn, find a red shade that works for you.</p>
           <a class="btn btn--light" href="#">Shop Red Shades</a>
         </div>
@@ -406,7 +409,7 @@
       </div>
       <div class="shade" id="panel-gray" role="tabpanel" aria-labelledby="tab-gray" hidden>
         <div class="shade__copy">
-          <h3>Find your right shade of gray</h3>
+          <h3>Find your <span class="hide-mobile">right shade of</span><span class="show-mobile">perfect</span> gray</h3>
           <p>From soft silver to cool slate, find a gray shade that works for you.</p>
           <a class="btn btn--light" href="#">Shop Gray Shades</a>
         </div>
@@ -429,7 +432,7 @@
       </div>
       <div class="banner">
         <img src="assets/images/banner-quiz.webp" width="1420" height="984" alt="" loading="lazy">
-        <h2>TAKE <br>our QUIZ</h2>
+        <h2>TAKE <br class="hide-mobile">our <br class="show-mobile">QUIZ</h2>
         <p>Want a quick match? Our quiz sorts out which shade is best for you.</p>
         <a class="btn btn--light" href="#">Get Matched</a>
       </div>
@@ -462,7 +465,12 @@
             <path d="m37 108 2 5 5 2-5 2-2 5-2-5-5-2 5-2zM193 108l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
           </g>
         </svg>
-        <p class="promise__line">Comfort Safe Clips &bull; Secure Lock Finish &bull; Natural Color Depth &bull; 100% Pro-Grade Human Hair</p>
+        <ul class="promise__line">
+          <li>Comfort Safe Clips</li>
+          <li>Secure Lock Finish</li>
+          <li>Natural Color Depth</li>
+          <li>100% Pro-Grade Human Hair</li>
+        </ul>
       </div>
       <div class="promise__copy">
         <h2 id="promise-title">The Brand <em>promise</em></h2>
@@ -494,8 +502,9 @@
         <a class="best__all" href="#">Shop All Extensions</a>
       </div>
       <div class="best__band">
-        <ul class="best__list">
-          <li class="result">
+        <div class="swiper best__slider">
+        <ul class="swiper-wrapper best__list">
+          <li class="swiper-slide result">
             <div class="result__media">
               <figure><img src="assets/images/result-1-before.webp" width="340" height="680" alt="Before: shoulder-length blonde hair" loading="lazy"><figcaption>Before</figcaption></figure>
               <figure><img src="assets/images/result-1-after.webp" width="340" height="680" alt="After: long, full blonde hair" loading="lazy"><figcaption>After</figcaption></figure>
@@ -503,7 +512,7 @@
             </div>
             <p class="result__text">Model wears <strong>24&quot; Seamless Clip-Ins</strong> in Dimensional Beige Blonde</p>
           </li>
-          <li class="result">
+          <li class="swiper-slide result">
             <div class="result__media">
               <figure><img src="assets/images/result-2-before.webp" width="340" height="680" alt="Before: shoulder-length dark brown hair" loading="lazy"><figcaption>Before</figcaption></figure>
               <figure><img src="assets/images/result-2-after.webp" width="340" height="680" alt="After: long, full dark brown hair" loading="lazy"><figcaption>After</figcaption></figure>
@@ -511,7 +520,7 @@
             </div>
             <p class="result__text">Model wears <strong>22&quot; Tape-Ins</strong> in Mocha Brown + Dark Brown</p>
           </li>
-          <li class="result">
+          <li class="swiper-slide result">
             <div class="result__media">
               <figure><img src="assets/images/result-3-before.webp" width="340" height="680" alt="Before: shoulder-length espresso brown hair" loading="lazy"><figcaption>Before</figcaption></figure>
               <figure><img src="assets/images/result-3-after.webp" width="340" height="680" alt="After: long, full espresso brown hair" loading="lazy"><figcaption>After</figcaption></figure>
@@ -520,6 +529,7 @@
             <p class="result__text">Model wears <strong>20&quot; Halo</strong> in Dimensional Rooted Espresso Brown</p>
           </li>
         </ul>
+        </div>
       </div>
     </section>
 
@@ -590,8 +600,8 @@
       </div>
 
         <nav class="footer__col" aria-label="Your Brand">
-          <h2>Your Brand</h2>
-          <ul>
+          <h2><button type="button" aria-expanded="false" aria-controls="footer-links-1">Your Brand</button></h2>
+          <ul id="footer-links-1">
             <li><a href="#">Our Story</a></li>
             <li><a href="#">Our Factory</a></li>
             <li><a href="#">CA Transparency</a></li>
@@ -599,8 +609,8 @@
           </ul>
         </nav>
         <nav class="footer__col" aria-label="Need Help?">
-          <h2>Need Help?</h2>
-          <ul>
+          <h2><button type="button" aria-expanded="false" aria-controls="footer-links-2">Need Help?</button></h2>
+          <ul id="footer-links-2">
             <li><a href="#">My Account</a></li>
             <li><a href="#">Help &amp; Support</a></li>
             <li><a href="#">Help Me Choose (Quiz)</a></li>
@@ -614,8 +624,8 @@
           </ul>
         </nav>
         <nav class="footer__col" aria-label="Why Your Brand">
-          <h2>Why Your Brand</h2>
-          <ul>
+          <h2><button type="button" aria-expanded="false" aria-controls="footer-links-3">Why Your Brand</button></h2>
+          <ul id="footer-links-3">
             <li><a href="#">Why Your Brand?</a></li>
             <li><a href="#">100% Remy Hair</a></li>
             <li><a href="#">Shipping Worldwide</a></li>

@@ -57,6 +57,35 @@
     });
   });
 
+  /* ---------- Stats and bestsellers: swipe on phones, static on larger screens ---------- */
+  if (window.Swiper) {
+    new Swiper(".stats__slider", {
+      slidesPerView: "auto",
+      speed: reduceMotion ? 0 : 400,
+      watchOverflow: true,
+      pagination: { el: ".stats__dots", clickable: true, bulletElement: "button" }
+    });
+
+    new Swiper(".best__slider", {
+      slidesPerView: "auto",
+      speed: reduceMotion ? 0 : 400,
+      watchOverflow: true
+    });
+  }
+
+  /* ---------- Footer link groups (phones) ---------- */
+  var phone = window.matchMedia("(max-width: 767px)");
+
+  document.querySelectorAll(".footer__col button").forEach(function (button) {
+    function sync() { button.disabled = !phone.matches; }
+    sync();
+    phone.addEventListener("change", sync);
+
+    button.addEventListener("click", function () {
+      button.setAttribute("aria-expanded", String(button.getAttribute("aria-expanded") !== "true"));
+    });
+  });
+
   /* ---------- Video carousel ---------- */
   if (window.Swiper) {
     new Swiper(".videos__slider", {
