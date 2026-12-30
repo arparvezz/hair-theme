@@ -117,6 +117,16 @@ img, svg { display: block; }
    ========================================================== */
 .side-tab { position: fixed; top: min(381px, 100vh - 250px); right: 0; z-index: 10; display: grid; place-items: center; width: 32px; height: 200px; font-size: 16.5px; color: #fff; background: var(--color-side-tab); border-radius: 0 5px 5px 0; writing-mode: vertical-rl; transform: rotate(180deg); }
 
+.stylist-card { position: fixed; top: min(316px, 100vh - 370px); right: 48px; z-index: 11; width: 289px; padding: 30px 32px 48px; background: #fff; border: 1px solid #000; box-shadow: 0 2px 8px rgb(0 0 0 / .25); }
+.stylist-card::after { content: ""; position: absolute; top: 158px; right: -9px; width: 16px; height: 16px; background: #fff; border: solid #000; border-width: 1px 1px 0 0; transform: rotate(45deg); }
+.stylist-card h2 { padding-right: 8px; font-size: 34px; font-weight: 700; line-height: 43px; letter-spacing: -.8px; }
+.stylist-card p { margin-top: 14px; font-size: 17px; line-height: 24px; letter-spacing: -.2px; }
+.stylist-card div { display: flex; gap: 4px; margin-top: 28px; }
+.stylist-card div > * { display: grid; flex: 1; place-items: center; height: 48px; padding-bottom: 2px; font-size: 13px; font-weight: 700; white-space: nowrap; border: 1px solid #000; border-radius: 24px; }
+.stylist-card div a { color: #fff; background: #000; }
+.stylist-card__close { position: absolute; top: 3px; right: 5px; display: grid; place-items: center; width: 40px; height: 40px; }
+.stylist-card__close svg { width: 20px; height: 20px; fill: none; stroke: #000; stroke-width: 2; }
+
 /* ==========================================================
    8. SHOP BY METHOD
    ========================================================== */
@@ -664,6 +674,9 @@ html:has(dialog[open]) { overflow: hidden; }
   .search input { font-size: 16px; }
   .side-tab { top: 275px; }
   .offer-ribbon { display: none; }
+  .stylist-card { top: auto; right: 16px; bottom: 16px; z-index: 19; width: min(320px, 100% - 32px); padding: 26px 24px 28px; }
+  .stylist-card::after { display: none; }
+  .stylist-card h2 { font-size: 28px; line-height: 34px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -47,6 +47,7 @@
             <li><a href="collection.html">Seamless Collection</a></li>
             <li><a href="product.html">20&quot; Seamless Off Black Clip-Ins</a></li>
             <li><a href="cart.html">My Bag</a></li>
+            <li><a href="our-story.html">Our Story</a></li>
           </ul>
         </li>
         <li><a href="#">Accessories &amp; Haircare</a></li>
@@ -604,7 +605,7 @@
         <nav class="footer__col" aria-label="Your Brand">
           <h2><button type="button" aria-expanded="false" aria-controls="footer-links-1">Your Brand</button></h2>
           <ul id="footer-links-1">
-            <li><a href="#">Our Story</a></li>
+            <li><a href="our-story.html">Our Story</a></li>
             <li><a href="#">Our Factory</a></li>
             <li><a href="#">CA Transparency</a></li>
             <li><a href="#">Hair Extensions 101</a></li>
@@ -769,7 +770,14 @@
   </dialog>
 
   <!-- ========== FLOATING SIDE TAB ========== -->
-  <a class="side-tab" href="#">Text a Hair Stylist</a>
+  <button class="side-tab" type="button" aria-expanded="false" aria-controls="stylist-card">Text a Hair Stylist</button>
+  <!-- Opens from the tab. data-auto opens it once per visit on larger screens; remove data-auto to stop that. -->
+  <section class="stylist-card" id="stylist-card" aria-labelledby="stylist-title" data-auto hidden>
+    <button class="stylist-card__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <h2 id="stylist-title">Find what&rsquo;s right for you</h2>
+    <p>Text one of our hair stylists for personalized recommendations.</p>
+    <div><button class="stylist-card__later" type="button">Not Now</button><a href="#">Get Started</a></div>
+  </section>
 
   <!-- ========== CORNER OFFER RIBBON ========== -->
   <aside class="offer-ribbon" data-offer-ribbon aria-label="Special offer">

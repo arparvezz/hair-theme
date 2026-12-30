@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Story | Your Brand</title>
+  <meta name="description" content="Replace this with your own meta description.">
+
+  <link rel="stylesheet" href="assets/vendor/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/collection.css">
+  <link rel="stylesheet" href="assets/css/product.css">
+  <link rel="stylesheet" href="assets/css/story.css">
+</head>
+<body class="story-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== ANNOUNCEMENT BAR (Swiper) ========== -->
+  <section class="announcement" aria-label="Announcements">
+    <button class="announcement__arrow announcement__arrow--prev" type="button" aria-label="Previous announcement">
+      <svg viewBox="0 0 8 14" aria-hidden="true"><path d="M7 1 1 7l6 6"/></svg>
+    </button>
+    <div class="swiper announcement__slider">
+      <div class="swiper-wrapper">
+        <p class="swiper-slide">Free Standard Shipping on Orders $225+</p>
+        <p class="swiper-slide">Save Up to 60% Off Select Styles</p>
+        <p class="swiper-slide">Your Third Announcement Here</p>
+      </div>
+    </div>
+    <button class="announcement__arrow announcement__arrow--next" type="button" aria-label="Next announcement">
+      <svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg>
+    </button>
+  </section>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <button class="icon-btn header__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- LOGO: replace the <span> with <img src="assets/images/logo.png" alt="Brand name" width="82" height="22"> -->
+    <a class="header__logo" href="index.html" aria-label="Home"><span>LOGO</span></a>
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul class="nav__list">
+        <li class="nav__item">
+          <a href="collection.html">Hair Extensions</a>
+          <ul class="nav__sub">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="collection.html">Seamless Collection</a></li>
+            <li><a href="product.html">20&quot; Seamless Off Black Clip-Ins</a></li>
+            <li><a href="cart.html">My Bag</a></li>
+            <li><a href="our-story.html">Our Story</a></li>
+          </ul>
+        </li>
+        <li><a href="#">Accessories &amp; Haircare</a></li>
+        <li><a href="#">Help Me Choose</a></li>
+        <li><a href="#">Community</a></li>
+        <li><a href="#">Text A Stylist</a></li>
+        <li><a href="#">Learning Center</a></li>
+      </ul>
+    </nav>
+
+    <div class="header__icons">
+      <button class="icon-btn" type="button" data-search-toggle aria-label="Search" aria-haspopup="dialog">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.2" cy="7.2" r="5.4"/><path d="m11.2 11.2 5.3 5.3"/></svg>
+      </button>
+      <a class="icon-btn" href="#" aria-label="Account">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="5.8" r="4"/><path d="M1.8 17c0-4.3 2.9-7.2 7.2-7.2s7.2 2.9 7.2 7.2"/></svg>
+      </a>
+      <button class="icon-btn" type="button" data-bag-open aria-label="Shopping bag, 0 items" aria-haspopup="dialog">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1.7 5.2h14.6v11.1H1.7zM5.7 5.2C5.7 2.8 7 1.5 9 1.5s3.3 1.3 3.3 3.7"/></svg>
+        <span class="bag-count" data-bag-count>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1 class="visually-hidden">Our Story</h1>
+
+    <!-- ========== HERO ==========
+         To use a real video, replace the <img> with:
+         <video src="assets/videos/story.mp4" poster="assets/images/story-hero.webp" autoplay muted loop playsinline></video> -->
+    <section class="story-hero" aria-label="Our hair in motion">
+      <img src="assets/images/story-hero.webp" width="1600" height="900" alt="Long dark hair blowing in the wind" fetchpriority="high">
+    </section>
+
+    <!-- ========== MOVING STRIP ========== Keep only the claims you can prove. -->
+    <section class="marquee" aria-label="What we stand for">
+      <div class="marquee__track">
+        <ul>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 24c-6-4-10-8-10-12.5C14 8 16.5 6 19 6c2 0 4 1.2 5 3.2C25 7.2 27 6 29 6c2.5 0 5 2 5 5.5 0 4.5-4 8.5-10 12.5z"/><path d="M6 33v9M6 34c4-3 8-3 11 0l6 1c3 .5 3 4 0 4h-6M23 38l9-5c3-1.5 5 1 3 3l-10 7c-2 1.3-4 1.2-6 .5L6 41"/></svg>Ethically Sourced</li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m16 15 5-8c1.5-2 4.5-2 6 0l4 7M27 14l5 1 1-6M36 21l5 9c1.2 2.5-.5 5.5-3 5.5h-8M34 31l-4 4.5 4 4.5M21 35.5H10c-2.5 0-4.5-3-3-5.5l5-8M7.5 24l4.5-3 2.5 5"/></svg>100% Recyclable</li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42C12 34 5 26 5 17.5 5 11 9.5 7 14.5 7 18.5 7 22 9 24 12.5 26 9 29.5 7 33.5 7 38.5 7 43 11 43 17.5 43 26 36 34 24 42z"/><path d="M21 22c-2-4-2.5-7-1-7.5s2.7 3 3 7M27 22c2-4 2.5-7 1-7.5s-2.7 3-3 7M24 21.5c-4 0-6 2.5-6 5.5s2.5 5 6 5 6-2 6-5-2-5.5-6-5.5zM21.8 26h.1M26.2 26h.1M23 29h2"/></svg>Cruelty-Free</li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 15C17 7 27 5 35 10c-2 7-10 11-19 7M20 13c4-1 7-1.5 10-1.5M12 20c-6 5-7 15-1 22 7-3 9-12 5-21M12 27c0 4 0 7-1 10M38 18c6 6 5 17-3 23-6-4-6-13 0-22M36 25c0 4-1 7-2.5 10"/></svg>Biodegradable</li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 40V18h11v22M21 40V25h6M14 23h3M14 28h3M14 33h3M33 40V26M33 30c-4 0-6-2-6-5 4 0 6 2 6 5zM33 34c4 0 6-2 6-5-4 0-6 2-6 5zM5 40h38M7 22c1-8 7-14 15-15l-3-3M22 7l-3 3M41 22c-1-7-6-12-12-14.5M41 22l3-3M41 22l-4-2"/></svg>Sustainably Made</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 24c-6-4-10-8-10-12.5C14 8 16.5 6 19 6c2 0 4 1.2 5 3.2C25 7.2 27 6 29 6c2.5 0 5 2 5 5.5 0 4.5-4 8.5-10 12.5z"/><path d="M6 33v9M6 34c4-3 8-3 11 0l6 1c3 .5 3 4 0 4h-6M23 38l9-5c3-1.5 5 1 3 3l-10 7c-2 1.3-4 1.2-6 .5L6 41"/></svg>Ethically Sourced</li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m16 15 5-8c1.5-2 4.5-2 6 0l4 7M27 14l5 1 1-6M36 21l5 9c1.2 2.5-.5 5.5-3 5.5h-8M34 31l-4 4.5 4 4.5M21 35.5H10c-2.5 0-4.5-3-3-5.5l5-8M7.5 24l4.5-3 2.5 5"/></svg>100% Recyclable</li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42C12 34 5 26 5 17.5 5 11 9.5 7 14.5 7 18.5 7 22 9 24 12.5 26 9 29.5 7 33.5 7 38.5 7 43 11 43 17.5 43 26 36 34 24 42z"/><path d="M21 22c-2-4-2.5-7-1-7.5s2.7 3 3 7M27 22c2-4 2.5-7 1-7.5s-2.7 3-3 7M24 21.5c-4 0-6 2.5-6 5.5s2.5 5 6 5 6-2 6-5-2-5.5-6-5.5zM21.8 26h.1M26.2 26h.1M23 29h2"/></svg>Cruelty-Free</li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 15C17 7 27 5 35 10c-2 7-10 11-19 7M20 13c4-1 7-1.5 10-1.5M12 20c-6 5-7 15-1 22 7-3 9-12 5-21M12 27c0 4 0 7-1 10M38 18c6 6 5 17-3 23-6-4-6-13 0-22M36 25c0 4-1 7-2.5 10"/></svg>Biodegradable</li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 40V18h11v22M21 40V25h6M14 23h3M14 28h3M14 33h3M33 40V26M33 30c-4 0-6-2-6-5 4 0 6 2 6 5zM33 34c4 0 6-2 6-5-4 0-6 2-6 5zM5 40h38M7 22c1-8 7-14 15-15l-3-3M22 7l-3 3M41 22c-1-7-6-12-12-14.5M41 22l3-3M41 22l-4-2"/></svg>Sustainably Made</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="story-intro">
+      <p>Beautiful hair is just the beginning. We make <em>easy-to-use hair extensions</em> for real life: the big days, the small ones, and all the ordinary mornings that come in between.</p>
+    </section>
+
+    <!-- ========== STORY ========== Sample text: tell your own story here. -->
+    <section class="story-row" aria-labelledby="roots-title">
+      <img src="assets/images/story-pair.webp" width="900" height="900" alt="Two friends with long blonde and dark hair, seen from behind" loading="lazy">
+      <div class="story-row__copy">
+        <h2 id="roots-title">Our <em>customers</em> are our <em>roots</em></h2>
+        <p>Every set we make starts with the people who wear it. They told us they wanted hair that feels light, clips in quickly and looks like their own, so that is what we set out to build. Use this space to say when you started and why.</p>
+        <p>We believe great hair should be open to everyone. That is why we offer many shades, several lengths and more than one way to wear them, from a little extra volume to a full new look.</p>
+      </div>
+    </section>
+
+    <section class="story-row story-row--reverse" aria-labelledby="why-title">
+      <img src="assets/images/story-solo.webp" width="760" height="760" alt="Long bronde waves seen from behind" loading="lazy">
+      <div class="story-row__copy">
+        <h2 id="why-title">Why <em>choose</em> us?</h2>
+        <p>We care about how our hair is sourced, how it is made and how long it lasts. We keep adding shades and textures so that more people can find a true match, and we test every new idea on real heads before it reaches yours. Whoever you are, you should feel free to look the way you want.</p>
+        <p class="story-row__sign">Beautiful hair is just the beginning.</p>
+      </div>
+    </section>
+
+    <!-- ========== FACTORY ========== -->
+    <section class="factory" aria-labelledby="factory-title">
+      <img src="assets/images/story-factory.webp" width="1600" height="686" alt="Two friends with honey and brown waves, seen from behind" loading="lazy">
+      <div class="factory__copy">
+        <h2 id="factory-title">Step inside our <em>factory</em></h2>
+        <p>Learn about how and where our products are made.</p>
+        <a class="btn" href="#">Learn More</a>
+      </div>
+    </section>
+
+    <!-- ========== PRESS ==========
+         Put each publication's logo inside its button, and use only quotes they really published. -->
+    <section class="press" aria-label="In the press">
+      <div class="press__logos" role="tablist" aria-label="Publications" data-tabs>
+        <button class="press__logo is-active press__logo--1" type="button" role="tab" id="press-tab-1" aria-controls="press-1" aria-selected="true">Press 1</button>
+        <button class="press__logo press__logo--2" type="button" role="tab" id="press-tab-2" aria-controls="press-2" aria-selected="false" tabindex="-1">Press 2</button>
+        <button class="press__logo press__logo--3" type="button" role="tab" id="press-tab-3" aria-controls="press-3" aria-selected="false" tabindex="-1">Press 3</button>
+        <button class="press__logo press__logo--4" type="button" role="tab" id="press-tab-4" aria-controls="press-4" aria-selected="false" tabindex="-1">Press 4</button>
+        <button class="press__logo press__logo--5" type="button" role="tab" id="press-tab-5" aria-controls="press-5" aria-selected="false" tabindex="-1">Press 5</button>
+      </div>
+      <blockquote class="press__quote" id="press-1" role="tabpanel" aria-labelledby="press-tab-1">&ldquo;Add a real press quote about your clip-in extensions here.&rdquo;</blockquote>
+      <blockquote class="press__quote" id="press-2" role="tabpanel" aria-labelledby="press-tab-2" hidden>&ldquo;Add your second press quote here.&rdquo;</blockquote>
+      <blockquote class="press__quote" id="press-3" role="tabpanel" aria-labelledby="press-tab-3" hidden>&ldquo;Add your third press quote here.&rdquo;</blockquote>
+      <blockquote class="press__quote" id="press-4" role="tabpanel" aria-labelledby="press-tab-4" hidden>&ldquo;Add your fourth press quote here.&rdquo;</blockquote>
+      <blockquote class="press__quote" id="press-5" role="tabpanel" aria-labelledby="press-tab-5" hidden>&ldquo;Add your fifth press quote here.&rdquo;</blockquote>
+    </section>
+
+    <!-- ========== GUIDES ========== -->
+    <section class="guides" aria-label="Help from our experts">
+      <div class="swiper guides__slider">
+        <div class="swiper-wrapper">
+          <article class="swiper-slide guide">
+            <img src="assets/images/guide-1.webp" width="660" height="880" alt="" loading="lazy">
+            <h2>Extensions Guide</h2>
+            <p>New to extensions? Start here. Our guide walks you through types, lengths and care, one step at a time.</p>
+            <a href="#">Read More</a>
+          </article>
+          <article class="swiper-slide guide">
+            <img src="assets/images/guide-2.webp" width="660" height="880" alt="" loading="lazy">
+            <h2>Book Appointment</h2>
+            <p>Want a second opinion on shade or set? Sit down with an expert, from first color match to bridal styling.</p>
+            <a href="#">Book Now</a>
+          </article>
+          <article class="swiper-slide guide">
+            <img src="assets/images/guide-3.webp" width="660" height="880" alt="" loading="lazy">
+            <h2>Text A Stylist</h2>
+            <p>Stuck between two options? Message a stylist, share a photo, and get a recommendation made for you.</p>
+            <a href="#">Send A Message</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== LOVED BY YOU ========== Use only customer videos you have permission to show. -->
+    <section class="loved" aria-labelledby="loved-title">
+      <h2 id="loved-title">Loved By You</h2>
+      <div class="loved__carousel">
+        <button class="loved__arrow loved__arrow--prev" type="button" aria-label="Previous videos"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M7 1 1 7l6 6"/></svg></button>
+        <div class="swiper loved__slider">
+          <div class="swiper-wrapper">
+            <a class="swiper-slide loved__card" href="#" aria-label="Watch: Blonde curls seen from behind">
+              <img src="assets/images/video-5.webp" width="464" height="824" alt="" loading="lazy">
+              <svg class="loved__play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="m25 21 20 11-20 11z"/></svg>
+              <span class="loved__name">@yourcustomer</span>
+            </a>
+            <a class="swiper-slide loved__card" href="#" aria-label="Watch: Dark brown layers seen from behind">
+              <img src="assets/images/video-2.webp" width="464" height="824" alt="" loading="lazy"><span class="loved__caption">Your video caption goes here</span>
+              <svg class="loved__play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="m25 21 20 11-20 11z"/></svg>
+              <span class="loved__name">@yourcustomer</span>
+            </a>
+            <a class="swiper-slide loved__card" href="#" aria-label="Watch: Honey blonde waves seen from behind">
+              <img src="assets/images/video-1.webp" width="464" height="824" alt="" loading="lazy"><span class="loved__caption">How to style your set</span>
+              <svg class="loved__play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="m25 21 20 11-20 11z"/></svg>
+              <span class="loved__name">@yourcustomer</span>
+            </a>
+            <a class="swiper-slide loved__card" href="#" aria-label="Watch: Extra long black hair seen from behind">
+              <img src="assets/images/video-8.webp" width="464" height="824" alt="" loading="lazy">
+              <svg class="loved__play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="m25 21 20 11-20 11z"/></svg>
+              <span class="loved__name">@yourcustomer</span>
+            </a>
+            <a class="swiper-slide loved__card" href="#" aria-label="Watch: Long brown waves seen from behind">
+              <img src="assets/images/video-6.webp" width="464" height="824" alt="" loading="lazy">
+              <svg class="loved__play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="m25 21 20 11-20 11z"/></svg>
+              <span class="loved__name">@yourcustomer</span>
+            </a>
+            <a class="swiper-slide loved__card" href="#" aria-label="Watch: Copper curls seen from behind">
+              <img src="assets/images/video-3.webp" width="464" height="824" alt="" loading="lazy">
+              <svg class="loved__play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="m25 21 20 11-20 11z"/></svg>
+              <span class="loved__name">@yourcustomer</span>
+            </a>
+            <a class="swiper-slide loved__card" href="#" aria-label="Watch: Auburn hair seen from behind">
+              <img src="assets/images/video-7.webp" width="464" height="824" alt="" loading="lazy">
+              <svg class="loved__play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="m25 21 20 11-20 11z"/></svg>
+              <span class="loved__name">@yourcustomer</span>
+            </a>
+          </div>
+        </div>
+        <button class="loved__arrow loved__arrow--next" type="button" aria-label="Next videos"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg></button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer__main">
+      <div class="footer__signup">
+        <h2>Sign up to our <em>newsletter</em> to be the first to access new products and expert advice</h2>
+
+        <!-- Set "action" to your email service's form address. Until then the form shows a reminder. -->
+        <form class="signup" action="#" method="post" novalidate data-signup>
+          <label class="visually-hidden" for="su-name">First name</label>
+          <input id="su-name" name="first_name" type="text" placeholder="First name" autocomplete="given-name">
+
+          <label class="visually-hidden" for="su-email">E-mail address</label>
+          <div class="signup__field">
+            <input id="su-email" name="email" type="email" placeholder="E-mail address" autocomplete="email" required>
+          </div>
+
+          <div class="signup__phone">
+            <svg class="flag" viewBox="0 0 38 26" aria-hidden="true"><path fill="#fff" d="M0 0h38v26H0z"/><path stroke="#b22234" stroke-width="2" d="M0 1h38M0 5h38M0 9h38M0 13h38M0 17h38M0 21h38M0 25h38"/><path fill="#3c3b6e" d="M0 0h17v14H0z"/></svg>
+            <label class="visually-hidden" for="su-code">Country code</label>
+            <select id="su-code" name="country_code" autocomplete="tel-country-code">
+              <option value="+1">US +1</option><option value="+44">UK +44</option><option value="+61">AU +61</option>
+            </select>
+            <label class="visually-hidden" for="su-phone">Phone number</label>
+            <input id="su-phone" name="phone" type="tel" placeholder="Phone Number" autocomplete="tel-national">
+          </div>
+
+          <label class="signup__label" for="su-type">I am a</label>
+          <div class="signup__field">
+            <select id="su-type" name="customer_type" required>
+              <option value="">Select an option...</option><option>Customer</option><option>Hair stylist</option><option>Salon owner</option>
+            </select>
+          </div>
+
+          <button type="submit">Subscribe</button>
+          <p class="signup__status" role="status"></p>
+          <p class="signup__legal">By submitting this form you agree to receive marketing emails and texts from Your Brand. Replace this text with your own consent wording. See our <a href="#">Privacy Policy</a> &amp; <a href="#">Terms</a>. You can unsubscribe at any time.</p>
+        </form>
+      </div>
+
+        <nav class="footer__col" aria-label="Your Brand">
+          <h2><button type="button" aria-expanded="false" aria-controls="footer-links-1">Your Brand</button></h2>
+          <ul id="footer-links-1">
+            <li><a href="our-story.html">Our Story</a></li>
+            <li><a href="#">Our Factory</a></li>
+            <li><a href="#">CA Transparency</a></li>
+            <li><a href="#">Hair Extensions 101</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Need Help?">
+          <h2><button type="button" aria-expanded="false" aria-controls="footer-links-2">Need Help?</button></h2>
+          <ul id="footer-links-2">
+            <li><a href="#">My Account</a></li>
+            <li><a href="#">Help &amp; Support</a></li>
+            <li><a href="#">Help Me Choose (Quiz)</a></li>
+            <li><a href="#">Exchanges, Returns &amp; Refunds</a></li>
+            <li><a href="#">Order Status</a></li>
+            <li><a href="#">Payments &amp; Pricing</a></li>
+            <li><a href="#">Current Promotions</a></li>
+            <li><a href="#">Shipping &amp; Delivery</a></li>
+            <li><a href="#">Text a Hair Stylist</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Why Your Brand">
+          <h2><button type="button" aria-expanded="false" aria-controls="footer-links-3">Why Your Brand</button></h2>
+          <ul id="footer-links-3">
+            <li><a href="#">Why Your Brand?</a></li>
+            <li><a href="#">100% Remy Hair</a></li>
+            <li><a href="#">Shipping Worldwide</a></li>
+            <li><a href="#">Helpful Hair Tutorials</a></li>
+            <li><a href="#">Give $25, Get $25</a></li>
+            <li><a href="#">Hair Recycling Program</a></li>
+          </ul>
+        </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <ul class="footer__social">
+        <li><a href="https://www.facebook.com/shopify" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 22v-8.5h2.9l.5-3.6H14V7.8c0-1 .4-1.7 1.8-1.7h1.7V2.9C17 2.8 16 2.7 15 2.7c-2.8 0-4.6 1.6-4.6 4.6v2.6H7.3v3.6h3.1V22z"/></svg></a></li>
+        <li><a href="https://www.instagram.com/shopify" aria-label="Instagram"><svg class="is-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5"/><circle cx="12" cy="12" r="4.2"/><path d="M17 7h.01"/></svg></a></li>
+        <li><a href="https://www.youtube.com/shopify" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 4h16a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zm5.5 4.5v7l6.5-3.5z"/></svg></a></li>
+        <li><a href="https://www.tiktok.com/@shopify" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2.5h3.3c.3 2.4 1.7 4 4.2 4.2v3.3c-1.6 0-3-.5-4.2-1.3v6.6a6 6 0 1 1-6-6h.8v3.5a2.6 2.6 0 1 0 1.9 2.5z"/></svg></a></li>
+      </ul>
+
+      <div class="footer__country">
+        <svg class="flag" viewBox="0 0 38 26" aria-hidden="true"><path fill="#fff" d="M0 0h38v26H0z"/><path stroke="#b22234" stroke-width="2" d="M0 1h38M0 5h38M0 9h38M0 13h38M0 17h38M0 21h38M0 25h38"/><path fill="#3c3b6e" d="M0 0h17v14H0z"/></svg>
+        <label class="visually-hidden" for="country">Country and currency</label>
+        <select id="country"><option>United States (USD $)</option><option>United Kingdom (GBP &pound;)</option><option>Canada (CAD $)</option></select>
+      </div>
+
+      <p>Copyright &copy; <span data-year>2026</span>, Your Brand. All Rights Reserved.</p>
+      <ul class="footer__policies">
+        <li><a href="#">Privacy Policy</a></li><li><a href="#">Cookie Policy</a></li><li><a href="#">Terms and Conditions</a></li><li><a href="#">California Supply Chain Transparency Act</a></li><li><a href="#">Accessibility</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ========== SEARCH DRAWER ========== -->
+  <dialog class="drawer drawer--search" id="search-drawer" aria-label="Search">
+    <button class="drawer__close" type="button" data-close aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <!-- Sample search: opens collection.html?q=... and filters the products on that page -->
+    <form class="search" role="search" action="collection.html" method="get">
+      <button type="submit" aria-label="Search"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.2" cy="7.2" r="5.4"/><path d="m11.2 11.2 5.3 5.3"/></svg></button>
+      <label class="visually-hidden" for="search-input">Search products</label>
+      <input id="search-input" type="search" name="q" placeholder="Search Hair Extensions/Accessories" autocomplete="off" required>
+    </form>
+  </dialog>
+
+  <!-- ========== BAG DRAWER ========== -->
+  <dialog class="drawer drawer--bag" id="bag-drawer" aria-labelledby="bag-title">
+    <div class="bag__scroll">
+      <h2 id="bag-title">My Bag</h2>
+      <button class="drawer__close" type="button" data-close aria-label="Close bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <ul class="bag__items"></ul>
+      <p class="bag__empty">Your bag is empty. <a href="collection.html">Shop hair extensions</a></p>
+          <section class="bag__row" aria-labelledby="bag-row-1">
+            <h3 id="bag-row-1">You May Also Like</h3>
+            <div class="swiper bag__slider">
+              <div class="swiper-wrapper">
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-neutral-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Neutral Brown Clip-Ins (180g)</a></h4>
+                <p>$315.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Neutral Brown Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-dark-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Dark Brown Clip-Ins (180g)</a></h4>
+                <p>$315.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Dark Brown Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-bronde-balayage.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Bronde Balayage Clip-Ins (180g)</a></h4>
+                <p>$360.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Bronde Balayage Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-mocha-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Mocha Brown Clip-Ins (180g)</a></h4>
+                <p>$315.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Mocha Brown Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-cream-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Dimensional Cream Blonde Clip-Ins (180g)</a></h4>
+                <p>$360.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Dimensional Cream Blonde Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-chocolate-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Chocolate Brown Clip-Ins (180g)</a></h4>
+                <p>$315.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Chocolate Brown Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              </div>
+              <div class="swiper-scrollbar bag__scrollbar"></div>
+            </div>
+          </section>
+          <section class="bag__row" aria-labelledby="bag-row-2">
+            <h3 id="bag-row-2">Pairs With</h3>
+            <div class="swiper bag__slider">
+              <div class="swiper-wrapper">
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-bag.webp" width="340" height="450" alt="" loading="lazy"></a>
+                <h4><a href="product.html">Hair Extension Carrier</a></h4>
+                <p>$35.00</p>
+                <button type="button" data-add aria-label="Add to cart: Hair Extension Carrier">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-brush.webp" width="340" height="450" alt="" loading="lazy"></a>
+                <h4><a href="product.html">Detangling Brush</a></h4>
+                <p>$25.00</p>
+                <button type="button" data-add aria-label="Add to cart: Detangling Brush">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-ties.webp" width="340" height="450" alt="" loading="lazy"></a>
+                <h4><a href="product.html">Hair Ties, Set of 3</a></h4>
+                <p>$12.00</p>
+                <button type="button" data-add aria-label="Add to cart: Hair Ties, Set of 3">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-wood.webp" width="340" height="450" alt="" loading="lazy"></a>
+                <h4><a href="product.html">Wooden Brush</a></h4>
+                <p>$30.00</p>
+                <button type="button" data-add aria-label="Add to cart: Wooden Brush">Add To Cart</button>
+              </article>
+              </div>
+              <div class="swiper-scrollbar bag__scrollbar"></div>
+            </div>
+          </section>
+    </div>
+
+    <div class="bag__footer">
+      <!-- Optional paid extra. It is off until the customer turns it on; data-price is the cost in dollars. -->
+      <label class="protection">
+        <svg viewBox="0 0 50 56" aria-hidden="true"><path fill="#2a3349" d="M25 0 50 8v24c0 12-11 19-25 24C11 51 0 44 0 32V8z"/><path fill="none" stroke="#fff" stroke-width="5" d="m14 28 8 8 15-17"/></svg>
+        <span class="protection__copy"><strong>Shipping Protection</strong><span>Protection against loss, theft, or damage in transit.</span></span>
+        <span class="protection__side"><span>$6.20</span><input type="checkbox" role="switch" data-protection data-price="6.20" aria-label="Add shipping protection for $6.20"></span>
+      </label>
+      <a class="protection__terms" href="#">Terms and Conditions</a>
+      <p class="bag__total" role="status"><span>Subtotal</span> <span data-subtotal>$0.00</span></p>
+      <div class="bag__buttons"><a href="cart.html">View Bag</a><a href="#">Checkout</a></div>
+    </div>
+  </dialog>
+
+  <!-- ========== FLOATING SIDE TAB ========== -->
+  <button class="side-tab" type="button" aria-expanded="false" aria-controls="stylist-card">Text a Hair Stylist</button>
+  <!-- Opens from the tab. data-auto opens it once per visit on larger screens; remove data-auto to stop that. -->
+  <section class="stylist-card" id="stylist-card" aria-labelledby="stylist-title" data-auto hidden>
+    <button class="stylist-card__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <h2 id="stylist-title">Find what&rsquo;s right for you</h2>
+    <p>Text one of our hair stylists for personalized recommendations.</p>
+    <div><button class="stylist-card__later" type="button">Not Now</button><a href="#">Get Started</a></div>
+  </section>
+
+  <!-- ========== HELP BUTTON ========== -->
+  <a class="help-button" href="#" aria-label="Get help">?</a>
+
+  <script src="assets/vendor/swiper-bundle.min.js"></script>
+  <script src="assets/js/bag.js"></script>
+  <script src="assets/js/script.js"></script>
+  <script src="assets/js/story.js"></script>
+</body>
+</html>

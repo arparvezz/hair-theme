@@ -205,6 +205,34 @@
     });
   }
 
+  /* ---------- "Text a Hair Stylist" card ---------- */
+  var stylistTab = document.querySelector(".side-tab");
+  var stylistCard = document.getElementById("stylist-card");
+
+  if (stylistTab && stylistCard) {
+    var showStylist = function (open) {
+      stylistCard.hidden = !open;
+      stylistTab.setAttribute("aria-expanded", String(open));
+      try { sessionStorage.setItem("stylistSeen", "1"); } catch (e) {}
+    };
+    var closeStylist = function () { showStylist(false); stylistTab.focus(); };
+
+    stylistTab.addEventListener("click", function () { showStylist(stylistCard.hidden); });
+    stylistCard.querySelector(".stylist-card__close").addEventListener("click", closeStylist);
+    stylistCard.querySelector(".stylist-card__later").addEventListener("click", closeStylist);
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !stylistCard.hidden && !document.querySelector("dialog[open]")) closeStylist();
+    });
+
+    var seen = true;
+    try { seen = sessionStorage.getItem("stylistSeen") === "1"; } catch (e) {}
+    if (!seen && stylistCard.hasAttribute("data-auto") && window.matchMedia("(min-width: 1100px)").matches) {
+      setTimeout(function () {
+        if (stylistCard.hidden && !document.querySelector("dialog[open]")) showStylist(true);
+      }, 3000);
+    }
+  }
+
   /* ---------- Mobile menu ---------- */
   var header = document.querySelector(".header");
   var menuToggle = document.querySelector(".header__toggle");
