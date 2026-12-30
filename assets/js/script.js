@@ -57,6 +57,111 @@
     });
   });
 
+  /* ---------- Video carousel ---------- */
+  if (window.Swiper) {
+    new Swiper(".videos__slider", {
+      slidesPerView: "auto",
+      slidesPerGroup: 1,
+      speed: reduceMotion ? 0 : 450,
+      watchOverflow: true,
+      navigation: {
+        prevEl: ".videos__arrow--prev",
+        nextEl: ".videos__arrow--next",
+        addIcons: false
+      }
+    });
+  }
+
+  var videos = document.querySelector(".videos");
+  var pauseButton = document.querySelector(".videos__pause");
+
+  function setPaused(paused) {
+    videos.classList.toggle("is-paused", paused);
+    pauseButton.setAttribute("aria-pressed", String(paused));
+    pauseButton.setAttribute("aria-label", paused ? "Play motion" : "Pause motion");
+    videos.querySelectorAll("video").forEach(function (video) {
+      if (paused) video.pause(); else video.play().catch(function () {});
+    });
+  }
+
+  if (reduceMotion) setPaused(true);
+
+  pauseButton.addEventListener("click", function () {
+    setPaused(!videos.classList.contains("is-paused"));
+  });
+
+  /* ---------- Tabs (shop by shade, press quotes) ---------- */
+  document.querySelectorAll("[data-tabs]").forEach(function (list) {
+    var tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+
+    function select(tab) {
+      tabs.forEach(function (item) {
+        var active = item === tab;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-selected", String(active));
+        item.tabIndex = active ? 0 : -1;
+        document.getElementById(item.getAttribute("aria-controls")).hidden = !active;
+      });
+    }
+
+    list.addEventListener("click", function (event) {
+      var tab = event.target.closest('[role="tab"]');
+      if (tab) select(tab);
+    });
+
+    list.addEventListener("keydown", function (event) {
+      var step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      var next = tabs[(tabs.indexOf(document.activeElement) + step + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+
+  /* ---------- Newsletter form ---------- */
+  var signup = document.querySelector("[data-signup]");
+  var signupStatus = signup.querySelector(".signup__status");
+
+  function showError(field) {
+    var wrap = field.closest(".signup__field");
+    var old = wrap.querySelector(".signup__error");
+    if (old) old.remove();
+
+    var invalid = !field.checkValidity();
+    wrap.classList.toggle("has-error", invalid);
+    field.setAttribute("aria-invalid", String(invalid));
+    field.removeAttribute("aria-describedby");
+    if (!invalid) return false;
+
+    var message = document.createElement("span");
+    message.className = "signup__error";
+    message.id = field.id + "-error";
+    message.textContent = field.validity.valueMissing ? "This field is required" : "Enter a valid e-mail address";
+    wrap.appendChild(message);
+    field.setAttribute("aria-describedby", message.id);
+    return true;
+  }
+
+  signup.addEventListener("submit", function (event) {
+    var invalid = Array.from(signup.querySelectorAll("[required]")).filter(showError);
+    signupStatus.textContent = "";
+
+    if (invalid.length) {
+      event.preventDefault();
+      invalid[0].focus();
+    } else if (signup.getAttribute("action") === "#") {
+      event.preventDefault();
+      signupStatus.textContent = "This form is not connected yet. Set its action in index.html.";
+    }
+  });
+
+  signup.addEventListener("change", function (event) {
+    if (event.target.required && event.target.getAttribute("aria-invalid") === "true") showError(event.target);
+  });
+
+  document.querySelector("[data-year]").textContent = new Date().getFullYear();
+
   /* ---------- Corner offer ribbon (stays closed until the tab is closed) ---------- */
   var ribbon = document.querySelector("[data-offer-ribbon]");
 
