@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Gift Card | Your Brand</title>
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/blog.css">
+</head>
+<body class="alone gift-page">
+  <!-- The page a gift card e-mail opens. In Shopify this is templates/gift_card.liquid: the amount, code,
+       expiry date and QR code all come from the gift_card object. The code below is a sample. -->
+  <header class="alone__head"><a href="index.html" aria-label="Your Brand home">LOGO</a></header>
+  <main id="main" class="gift">
+    <h1>Your gift card is <em>here</em></h1>
+    <p class="gift__intro">Enter the code at checkout, or show the QR code in store.</p>
+    <section class="gift__card" aria-label="Gift card">
+      <div class="gift__face">
+        <img src="assets/images/hero-mobile.webp" width="1080" height="1462" alt="Two blue gift boxes with white ribbons">
+        <span aria-hidden="true">LOGO</span>
+        <strong>$100.00</strong>
+      </div>
+      <div class="gift__info">
+        <p class="gift__balance"><span>Balance</span> $100.00</p>
+        <div class="gift__qr"><svg role="img" aria-label="QR code of the gift card" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21"><path stroke="#000" d="M2 2.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-17 1h1m5 0h1m1 0h3m2 0h1m2 0h1m-17 1h1m1 0h3m1 0h1m3 0h1m4 0h2m-17 1h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h2m-17 1h1m1 0h3m1 0h1m6 0h1m2 0h1m-17 1h1m5 0h1m1 0h2m3 0h1m1 0h1m-16 1h7m3 0h3m-5 1h8m-16 1h1m1 0h1m1 0h1m1 0h1m3 0h3m1 0h1m-12 1h1m1 0h2m3 0h1m2 0h1m-14 1h3m1 0h1m1 0h3m3 0h1m1 0h1m1 0h1m-16 1h1m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m-17 1h1m2 0h1m2 0h3m2 0h1m4 0h1m-16 1h1m2 0h3m6 0h4m-17 1h1m2 0h1m1 0h2m4 0h3m2 0h1m-14 1h1m1 0h1m2 0h2m2 0h1m3 0h1m-17 1h1m1 0h4m3 0h3m1 0h1"/></svg></div>
+        <p class="gift__label" id="gift-label">Gift card code</p>
+        <p class="gift__code" data-gift-code aria-labelledby="gift-label">ABCD EFGH JKLM NPQR</p>
+        <button class="gift__copy" type="button" data-gift-copy>Copy code</button>
+        <p class="gift__status" role="status"></p>
+        <p class="gift__expiry">No expiry date</p>
+      </div>
+    </section>
+    <div class="gift__actions">
+      <a class="btn" href="collection.html">Start shopping</a>
+      <button class="btn btn--line" type="button" data-print>Print gift card</button>
+    </div>
+    <p class="gift__help">Keep the code private, like cash. Questions? Write to <a href="mailto:hello@example.com">hello@example.com</a>.</p>
+  </main>
+  <footer class="alone__foot">&copy; <span data-year>2026</span> Your Brand. All rights reserved.</footer>
+
+  <script src="assets/js/script.js"></script>
+  <script src="assets/js/blog.js"></script>
+</body>
+</html>

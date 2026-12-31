@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hair Blog: Tutorials, Colour Guides &amp; Extension Care | Your Brand</title>
+  <meta name="description" content="Hair tutorials, colour guides and extension care tips. Find an easy style, learn how to blend a set and keep your lengths soft.">
+
+  <link rel="stylesheet" href="assets/vendor/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/collection.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/blog.css">
+</head>
+<body class="blog-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== ANNOUNCEMENT BAR (Swiper) ========== -->
+  <section class="announcement" aria-label="Announcements">
+    <button class="announcement__arrow announcement__arrow--prev" type="button" aria-label="Previous announcement">
+      <svg viewBox="0 0 8 14" aria-hidden="true"><path d="M7 1 1 7l6 6"/></svg>
+    </button>
+    <div class="swiper announcement__slider">
+      <div class="swiper-wrapper">
+        <p class="swiper-slide">Free Standard Shipping on Orders $225+</p>
+        <p class="swiper-slide">Save Up to 60% Off Select Styles</p>
+        <p class="swiper-slide">Your Third Announcement Here</p>
+      </div>
+    </div>
+    <button class="announcement__arrow announcement__arrow--next" type="button" aria-label="Next announcement">
+      <svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg>
+    </button>
+  </section>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <button class="icon-btn header__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- LOGO: replace the <span> with <img src="assets/images/logo.png" alt="Brand name" width="82" height="22"> -->
+    <a class="header__logo" href="index.html" aria-label="Home"><span>LOGO</span></a>
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul class="nav__list">
+        <li class="nav__item">
+          <a href="collection.html">Hair Extensions</a>
+          <button class="nav__more" type="button" aria-expanded="false" aria-controls="nav-sub-1" aria-label="Show links: Hair Extensions"></button>
+          <ul class="nav__sub" id="nav-sub-1">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="collection.html">Seamless Collection</a></li>
+            <li><a href="product.html">20&quot; Seamless Off Black Clip-Ins</a></li>
+            <li><a href="search.html?q=hair">Search</a></li>
+            <li><a href="cart.html">My Bag</a></li>
+          </ul>
+        </li>
+        <li><a href="#">Accessories &amp; Haircare</a></li>
+        <li class="nav__item">
+          <a href="hair-extensions-101.html">Help Me Choose</a>
+          <button class="nav__more" type="button" aria-expanded="false" aria-controls="nav-sub-2" aria-label="Show links: Help Me Choose"></button>
+          <ul class="nav__sub" id="nav-sub-2">
+            <li><a href="hair-extensions-101.html">Hair Extensions 101</a></li>
+            <li><a href="remy-clip-ins.html">Remy Clip-In Hair Extensions</a></li>
+            <li><a href="text-a-stylist.html">Text A Stylist</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </li>
+        <li class="nav__item">
+          <a href="our-story.html">Community</a>
+          <button class="nav__more" type="button" aria-expanded="false" aria-controls="nav-sub-3" aria-label="Show links: Community"></button>
+          <ul class="nav__sub" id="nav-sub-3">
+            <li><a href="our-story.html">Our Story</a></li>
+            <li><a href="factory.html">Our Factory</a></li>
+            <li><a href="blog.html">Hair Blog</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="shipping-delivery.html">Shipping &amp; Delivery</a></li>
+            <li><a href="return-policy.html">Exchange &amp; Return Policy</a></li>
+            <li><a href="payments-pricing.html">Payments &amp; Pricing</a></li>
+          </ul>
+        </li>
+        <li><a href="text-a-stylist.html">Text A Stylist</a></li>
+        <li><a href="#">Learning Center</a></li>
+      </ul>
+    </nav>
+
+    <div class="header__icons">
+      <button class="icon-btn" type="button" data-search-toggle aria-label="Search" aria-haspopup="dialog">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.2" cy="7.2" r="5.4"/><path d="m11.2 11.2 5.3 5.3"/></svg>
+      </button>
+      <a class="icon-btn" href="#" aria-label="Account">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="5.8" r="4"/><path d="M1.8 17c0-4.3 2.9-7.2 7.2-7.2s7.2 2.9 7.2 7.2"/></svg>
+      </a>
+      <button class="icon-btn" type="button" data-bag-open aria-label="Shopping bag, 0 items" aria-haspopup="dialog">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1.7 5.2h14.6v11.1H1.7zM5.7 5.2C5.7 2.8 7 1.5 9 1.5s3.3 1.3 3.3 3.7"/></svg>
+        <span class="bag-count" data-bag-count>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- SAMPLE POSTS. In Shopify the cards come from your blog articles and the categories from their tags.
+         Every card opens the same sample article (article.html). -->
+    <h1 class="visually-hidden">Hair Blog</h1>
+
+    <!-- ========== BIG SLIDER (Swiper) ========== -->
+    <section class="blog-hero" aria-label="Featured posts" data-blog-home>
+      <button class="blog-arrow blog-arrow--prev" type="button" aria-label="Previous posts"><svg viewBox="0 0 44 14" aria-hidden="true"><path d="M43 7H1m6-6L1 7l6 6"/></svg></button>
+      <div class="swiper blog-hero__slider">
+        <div class="swiper-wrapper">
+          <article class="swiper-slide blog-hero__slide">
+            <a class="blog-hero__media" href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-hero-1.webp" width="960" height="960" alt=""><span>Everyday <em>length</em></span></a>
+            <p class="post-cat">Hair Extensions</p>
+            <h2><a href="article.html">Five Ways to Wear Long Hair on an Ordinary Day</a></h2>
+          </article>
+          <article class="swiper-slide blog-hero__slide">
+            <a class="blog-hero__media" href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-hero-2.webp" width="960" height="960" alt=""><span>Brunette, <em>refreshed</em></span></a>
+            <p class="post-cat">Trending</p>
+            <h2><a href="article.html">Brown Shades That Bring Warmth Back</a></h2>
+          </article>
+          <article class="swiper-slide blog-hero__slide">
+            <a class="blog-hero__media" href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-hero-3.webp" width="960" height="960" alt=""><span>Date night <em>waves</em></span></a>
+            <p class="post-cat">Easy Hairstyles</p>
+            <h2><a href="article.html">Loose Waves You Can Finish Before the Taxi Arrives</a></h2>
+          </article>
+          <article class="swiper-slide blog-hero__slide">
+            <a class="blog-hero__media" href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-hero-4.webp" width="960" height="960" alt=""><span>The <em>care</em> edit</span></a>
+            <p class="post-cat">Hair Care &amp; Advice</p>
+            <h2><a href="article.html">A Weekly Routine for Soft, Tangle-Free Lengths</a></h2>
+          </article>
+        </div>
+        <div class="blog-dots blog-hero__dots"></div>
+      </div>
+      <button class="blog-arrow blog-arrow--next" type="button" aria-label="Next posts"><svg viewBox="0 0 44 14" aria-hidden="true"><path d="M1 7h42m-6-6 6 6-6 6"/></svg></button>
+    </section>
+
+    <!-- ========== SEARCH + CATEGORIES ========== -->
+    <section class="blog-browse" aria-label="Browse the blog">
+      <form class="blog-search" action="blog.html" role="search">
+        <label class="visually-hidden" for="blog-q">Search blog</label>
+        <input id="blog-q" name="q" type="search" placeholder="Search blog">
+        <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5.5 5.5"/></svg></button>
+      </form>
+      <div class="swiper blog-cats">
+        <div class="swiper-wrapper">
+          <a class="swiper-slide blog-cat" href="blog.html?tag=all" data-tag="all"><img src="assets/images/tag-all.webp" width="300" height="300" alt="" loading="lazy"><span>All Posts</span></a>
+          <a class="swiper-slide blog-cat" href="blog.html?tag=extensions" data-tag="extensions"><img src="assets/images/tag-extensions.webp" width="300" height="300" alt="" loading="lazy"><span>Hair Extensions</span></a>
+          <a class="swiper-slide blog-cat" href="blog.html?tag=trending" data-tag="trending"><img src="assets/images/tag-trending.webp" width="300" height="300" alt="" loading="lazy"><span>Trending</span></a>
+          <a class="swiper-slide blog-cat" href="blog.html?tag=wedding" data-tag="wedding"><img src="assets/images/tag-wedding.webp" width="300" height="300" alt="" loading="lazy"><span>Wedding</span></a>
+          <a class="swiper-slide blog-cat" href="blog.html?tag=video" data-tag="video"><img src="assets/images/tag-video.webp" width="300" height="300" alt="" loading="lazy"><span>Video Tutorials</span></a>
+          <a class="swiper-slide blog-cat" href="blog.html?tag=easy" data-tag="easy"><img src="assets/images/tag-easy.webp" width="300" height="300" alt="" loading="lazy"><span>Easy Hairstyles</span></a>
+          <a class="swiper-slide blog-cat" href="blog.html?tag=heatless" data-tag="heatless"><img src="assets/images/tag-heatless.webp" width="300" height="300" alt="" loading="lazy"><span>Heatless Hairstyles</span></a>
+          <a class="swiper-slide blog-cat" href="blog.html?tag=care" data-tag="care"><img src="assets/images/tag-care.webp" width="300" height="300" alt="" loading="lazy"><span>Hair Care &amp; Advice</span></a>
+          <a class="swiper-slide blog-cat" href="blog.html?tag=short" data-tag="short"><img src="assets/images/tag-short.webp" width="300" height="300" alt="" loading="lazy"><span>Short Hair</span></a>
+          <a class="swiper-slide blog-cat" href="blog.html?tag=curls" data-tag="curls"><img src="assets/images/tag-curls.webp" width="300" height="300" alt="" loading="lazy"><span>Curl Hairstyles</span></a>
+          <a class="swiper-slide blog-cat" href="blog.html?tag=braids" data-tag="braids"><img src="assets/images/tag-braids.webp" width="300" height="300" alt="" loading="lazy"><span>Braids Hairstyles</span></a>
+          <a class="swiper-slide blog-cat" href="blog.html?tag=curly" data-tag="curly"><img src="assets/images/tag-curly.webp" width="300" height="300" alt="" loading="lazy"><span>Curly Hair</span></a>
+          <a class="swiper-slide blog-cat" href="blog.html?tag=natural" data-tag="natural"><img src="assets/images/tag-natural.webp" width="300" height="300" alt="" loading="lazy"><span>Natural Hair</span></a>
+          <a class="swiper-slide blog-cat" href="blog.html?tag=updos" data-tag="updos"><img src="assets/images/tag-updos.webp" width="300" height="300" alt="" loading="lazy"><span>Updos</span></a>
+          <a class="swiper-slide blog-cat" href="blog.html?tag=tips" data-tag="tips"><img src="assets/images/tag-tips.webp" width="300" height="300" alt="" loading="lazy"><span>Hair Tips &amp; Tricks</span></a>
+          <a class="swiper-slide blog-cat" href="blog.html?tag=lifestyle" data-tag="lifestyle"><img src="assets/images/tag-lifestyle.webp" width="300" height="300" alt="" loading="lazy"><span>Lifestyle</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== RESULTS (shown for blog.html?q=... and blog.html?tag=...) ========== -->
+    <section class="blog-results" data-blog-results hidden>
+      <div class="blog-results__head">
+        <h2 data-results-title>All Posts</h2>
+        <a class="see-all" href="blog.html">Back to the blog</a>
+      </div>
+      <div class="blog-results__grid">
+        <article data-tags="extensions tips" class="latest-card">
+          <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-12.webp" width="900" height="506" alt="" loading="lazy"></a>
+          <p class="post-cat">Hair Extensions</p>
+          <h3><a href="article.html">How to Choose Your First Hair Extensions</a></h3>
+        </article>
+        <article data-tags="extensions tips" class="latest-card">
+          <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-1.webp" width="900" height="506" alt="" loading="lazy"></a>
+          <p class="post-cat">Hair Extensions</p>
+          <h3><a href="article.html">How to Blend Clip-Ins With Layered Hair</a></h3>
+        </article>
+        <article data-tags="wedding curls easy" class="latest-card">
+          <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-2.webp" width="900" height="506" alt="" loading="lazy"></a>
+          <p class="post-cat">Wedding</p>
+          <h3><a href="article.html">Soft Waves for a Wedding Guest, Step by Step</a></h3>
+        </article>
+        <article data-tags="trending lifestyle" class="latest-card">
+          <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-3.webp" width="900" height="506" alt="" loading="lazy"></a>
+          <p class="post-cat">Trending</p>
+          <h3><a href="article.html">Copper or Silver? Two Bold Shades and How to Wear Them</a></h3>
+        </article>
+        <article data-tags="care lifestyle" class="latest-card">
+          <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-4.webp" width="900" height="506" alt="" loading="lazy"></a>
+          <p class="post-cat">Hair Care &amp; Advice</p>
+          <h3><a href="article.html">A Small Hair Kit That Covers Most Mornings</a></h3>
+        </article>
+        <article data-tags="extensions short" class="latest-card">
+          <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-5.webp" width="900" height="506" alt="" loading="lazy"></a>
+          <p class="post-cat">Hair Extensions</p>
+          <h3><a href="article.html">Shoulder Length to Long: What to Expect From a First Set</a></h3>
+        </article>
+        <article data-tags="heatless curls easy" class="latest-card">
+          <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-6.webp" width="900" height="506" alt="" loading="lazy"></a>
+          <p class="post-cat">Heatless Hairstyles</p>
+          <h3><a href="article.html">Overnight Waves Without a Curling Iron</a></h3>
+        </article>
+        <article data-tags="trending tips" class="latest-card">
+          <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-7.webp" width="900" height="506" alt="" loading="lazy"></a>
+          <p class="post-cat">Trending</p>
+          <h3><a href="article.html">Finding Your Blonde: Warm, Cool or Somewhere Between</a></h3>
+        </article>
+        <article data-tags="extensions" class="latest-card">
+          <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-8.webp" width="900" height="506" alt="" loading="lazy"></a>
+          <p class="post-cat">Hair Extensions</p>
+          <h3><a href="article.html">Tape-Ins and Clip-Ins Compared</a></h3>
+        </article>
+        <article data-tags="care tips" class="latest-card">
+          <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-9.webp" width="900" height="506" alt="" loading="lazy"></a>
+          <p class="post-cat">Hair Care &amp; Advice</p>
+          <h3><a href="article.html">How to Wash Extensions and Keep Them Soft</a></h3>
+        </article>
+        <article data-tags="short extensions tips" class="latest-card">
+          <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-10.webp" width="900" height="506" alt="" loading="lazy"></a>
+          <p class="post-cat">Short Hair</p>
+          <h3><a href="article.html">Hiding a Blunt Cut Under Longer Lengths</a></h3>
+        </article>
+        <article data-tags="natural easy" class="latest-card">
+          <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-11.webp" width="900" height="506" alt="" loading="lazy"></a>
+          <p class="post-cat">Natural Hair</p>
+          <h3><a href="article.html">Sleek and Straight on Naturally Dark Hair</a></h3>
+        </article>
+        <article data-tags="video extensions" class="latest-card">
+          <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-13.webp" width="900" height="506" alt="" loading="lazy"></a>
+          <p class="post-cat">Video Tutorials</p>
+          <h3><a href="article.html">Placing Two-Clip Wefts Around the Face</a></h3>
+        </article>
+        <article data-tags="extensions tips natural" class="latest-card">
+          <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-14.webp" width="900" height="506" alt="" loading="lazy"></a>
+          <p class="post-cat">Hair Extensions</p>
+          <h3><a href="article.html">What a Topper Does and Who It Suits</a></h3>
+        </article>
+        <article data-tags="trending extensions" class="latest-card">
+          <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-15.webp" width="900" height="506" alt="" loading="lazy"></a>
+          <p class="post-cat">Trending</p>
+          <h3><a href="article.html">Balayage or One Shade? Reading a Colour Swatch</a></h3>
+        </article>
+        <article data-tags="care tips" class="latest-card">
+          <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-16.webp" width="900" height="506" alt="" loading="lazy"></a>
+          <p class="post-cat">Hair Care &amp; Advice</p>
+          <h3><a href="article.html">Brushing and Storing Your Set Between Wears</a></h3>
+        </article>
+        <article data-tags="updos wedding easy" class="latest-card">
+          <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-feature.webp" width="900" height="506" alt="" loading="lazy"></a>
+          <p class="post-cat">Updos</p>
+          <h3><a href="article.html">A Low Bun That Hides Every Clip</a></h3>
+        </article>
+        <article data-tags="braids video easy" class="latest-card">
+          <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/article-hero.webp" width="900" height="506" alt="" loading="lazy"></a>
+          <p class="post-cat">Braids Hairstyles</p>
+          <h3><a href="article.html">Three Braids That Look Better With Extra Length</a></h3>
+        </article>
+        <article data-tags="curly natural extensions" class="latest-card">
+          <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/guide-1.webp" width="900" height="506" alt="" loading="lazy"></a>
+          <p class="post-cat">Curly Hair</p>
+          <h3><a href="article.html">Matching Clip-Ins to a Natural Wave</a></h3>
+        </article>
+      </div>
+      <p class="blog-results__empty" hidden>No posts match that. Try another word or pick a category above.</p>
+    </section>
+
+    <div class="blog-body" data-blog-home>
+      <!-- ========== FEATURED POSTS (slider on phones) ========== -->
+      <section class="swiper features" aria-label="Editor&rsquo;s picks" data-phone-slider>
+        <div class="swiper-wrapper">
+          <article class="swiper-slide feature-card">
+            <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-12.webp" width="900" height="506" alt="" loading="lazy"></a>
+            <div class="feature-card__body">
+              <p class="post-cat">Hair Extensions</p>
+              <h3><a href="article.html">How to Choose Your First Hair Extensions</a></h3>
+              <a class="text-link" href="article.html" aria-label="Tell me more: How to Choose Your First Hair Extensions">Tell me more</a>
+            </div>
+          </article>
+          <article class="swiper-slide feature-card">
+            <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-1.webp" width="900" height="506" alt="" loading="lazy"></a>
+            <div class="feature-card__body">
+              <p class="post-cat">Hair Extensions</p>
+              <h3><a href="article.html">How to Blend Clip-Ins With Layered Hair</a></h3>
+              <a class="text-link" href="article.html" aria-label="Tell me more: How to Blend Clip-Ins With Layered Hair">Tell me more</a>
+            </div>
+          </article>
+          <article class="swiper-slide feature-card">
+            <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-2.webp" width="900" height="506" alt="" loading="lazy"></a>
+            <div class="feature-card__body">
+              <p class="post-cat">Wedding</p>
+              <h3><a href="article.html">Soft Waves for a Wedding Guest, Step by Step</a></h3>
+              <a class="text-link" href="article.html" aria-label="Tell me more: Soft Waves for a Wedding Guest, Step by Step">Tell me more</a>
+            </div>
+          </article>
+          <article class="swiper-slide feature-card">
+            <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-3.webp" width="900" height="506" alt="" loading="lazy"></a>
+            <div class="feature-card__body">
+              <p class="post-cat">Trending</p>
+              <h3><a href="article.html">Copper or Silver? Two Bold Shades and How to Wear Them</a></h3>
+              <a class="text-link" href="article.html" aria-label="Tell me more: Copper or Silver? Two Bold Shades and How to Wear Them">Tell me more</a>
+            </div>
+          </article>
+          <article class="swiper-slide feature-card">
+            <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-4.webp" width="900" height="506" alt="" loading="lazy"></a>
+            <div class="feature-card__body">
+              <p class="post-cat">Hair Care &amp; Advice</p>
+              <h3><a href="article.html">A Small Hair Kit That Covers Most Mornings</a></h3>
+              <a class="text-link" href="article.html" aria-label="Tell me more: A Small Hair Kit That Covers Most Mornings">Tell me more</a>
+            </div>
+          </article>
+        </div>
+        <div class="blog-dots"></div>
+      </section>
+
+      <article class="wide-card">
+        <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-feature.webp" width="800" height="800" alt="" loading="lazy"></a>
+        <div>
+          <p class="post-cat">Updos</p>
+          <h2><a href="article.html">A low bun that hides every clip</a></h2>
+          <a class="text-link" href="article.html" aria-label="Continue reading: A low bun that hides every clip">Continue reading</a>
+        </div>
+      </article>
+
+      <!-- ========== LATEST POSTS (slider on phones) ========== -->
+      <section class="latest" aria-labelledby="latest-title">
+        <div class="latest__head">
+          <h2 id="latest-title">Latest Posts</h2>
+          <a class="see-all" href="blog.html?tag=all">See all posts</a>
+        </div>
+        <div class="swiper latest__slider" data-phone-slider="2">
+          <div class="swiper-wrapper">
+            <article class="swiper-slide latest-card">
+              <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-5.webp" width="900" height="506" alt="" loading="lazy"></a>
+              <p class="post-cat">Hair Extensions</p>
+              <h3><a href="article.html">Shoulder Length to Long: What to Expect From a First Set</a></h3>
+            </article>
+            <article class="swiper-slide latest-card">
+              <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-6.webp" width="900" height="506" alt="" loading="lazy"></a>
+              <p class="post-cat">Heatless Hairstyles</p>
+              <h3><a href="article.html">Overnight Waves Without a Curling Iron</a></h3>
+            </article>
+            <article class="swiper-slide latest-card">
+              <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-7.webp" width="900" height="506" alt="" loading="lazy"></a>
+              <p class="post-cat">Trending</p>
+              <h3><a href="article.html">Finding Your Blonde: Warm, Cool or Somewhere Between</a></h3>
+            </article>
+            <article class="swiper-slide latest-card">
+              <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-8.webp" width="900" height="506" alt="" loading="lazy"></a>
+              <p class="post-cat">Hair Extensions</p>
+              <h3><a href="article.html">Tape-Ins and Clip-Ins Compared</a></h3>
+            </article>
+            <article class="swiper-slide latest-card">
+              <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-9.webp" width="900" height="506" alt="" loading="lazy"></a>
+              <p class="post-cat">Hair Care &amp; Advice</p>
+              <h3><a href="article.html">How to Wash Extensions and Keep Them Soft</a></h3>
+            </article>
+            <article class="swiper-slide latest-card">
+              <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-10.webp" width="900" height="506" alt="" loading="lazy"></a>
+              <p class="post-cat">Short Hair</p>
+              <h3><a href="article.html">Hiding a Blunt Cut Under Longer Lengths</a></h3>
+            </article>
+            <article class="swiper-slide latest-card">
+              <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-11.webp" width="900" height="506" alt="" loading="lazy"></a>
+              <p class="post-cat">Natural Hair</p>
+              <h3><a href="article.html">Sleek and Straight on Naturally Dark Hair</a></h3>
+            </article>
+            <article class="swiper-slide latest-card">
+              <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-13.webp" width="900" height="506" alt="" loading="lazy"></a>
+              <p class="post-cat">Video Tutorials</p>
+              <h3><a href="article.html">Placing Two-Clip Wefts Around the Face</a></h3>
+            </article>
+            <article class="swiper-slide latest-card">
+              <a href="article.html" tabindex="-1" aria-hidden="true"><img src="assets/images/blog-14.webp" width="900" height="506" alt="" loading="lazy"></a>
+              <p class="post-cat">Hair Extensions</p>
+              <h3><a href="article.html">What a Topper Does and Who It Suits</a></h3>
+            </article>
+          </div>
+          <div class="blog-dots"></div>
+        </div>
+        <a class="see-all see-all--phone" href="blog.html?tag=all">See all posts</a>
+      </section>
+
+      <section class="blog-cta">
+        <img src="assets/images/banner-quiz.webp" width="1420" height="984" alt="Blonde hair weft on a beige wall" loading="lazy">
+        <div>
+          <p class="post-cat">Need help choosing your set?</p>
+          <h2>We&rsquo;ll guide you.</h2>
+          <a class="btn" href="hair-extensions-101.html">Help me choose</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer__main">
+      <div class="footer__signup">
+        <h2>Sign up to our <em>newsletter</em> to be the first to access new products and expert advice</h2>
+
+        <!-- Set "action" to your email service's form address. Until then the form shows a reminder. -->
+        <form class="signup" action="#" method="post" novalidate data-signup>
+          <label class="visually-hidden" for="su-name">First name</label>
+          <input id="su-name" name="first_name" type="text" placeholder="First name" autocomplete="given-name">
+
+          <label class="visually-hidden" for="su-email">E-mail address</label>
+          <div class="signup__field">
+            <input id="su-email" name="email" type="email" placeholder="E-mail address" autocomplete="email" required>
+          </div>
+
+          <div class="signup__phone">
+            <svg class="flag" viewBox="0 0 38 26" aria-hidden="true"><path fill="#fff" d="M0 0h38v26H0z"/><path stroke="#b22234" stroke-width="2" d="M0 1h38M0 5h38M0 9h38M0 13h38M0 17h38M0 21h38M0 25h38"/><path fill="#3c3b6e" d="M0 0h17v14H0z"/></svg>
+            <label class="visually-hidden" for="su-code">Country code</label>
+            <select id="su-code" name="country_code" autocomplete="tel-country-code">
+              <option value="+1">US +1</option><option value="+44">UK +44</option><option value="+61">AU +61</option>
+            </select>
+            <label class="visually-hidden" for="su-phone">Phone number</label>
+            <input id="su-phone" name="phone" type="tel" placeholder="Phone Number" autocomplete="tel-national">
+          </div>
+
+          <label class="signup__label" for="su-type">I am a</label>
+          <div class="signup__field">
+            <select id="su-type" name="customer_type" required>
+              <option value="">Select an option...</option><option>Customer</option><option>Hair stylist</option><option>Salon owner</option>
+            </select>
+          </div>
+
+          <button type="submit">Subscribe</button>
+          <p class="signup__status" role="status"></p>
+          <p class="signup__legal">By submitting this form you agree to receive marketing emails and texts from Your Brand. Replace this text with your own consent wording. See our <a href="#">Privacy Policy</a> &amp; <a href="#">Terms</a>. You can unsubscribe at any time.</p>
+        </form>
+      </div>
+
+        <nav class="footer__col" aria-label="Your Brand">
+          <h2><button type="button" aria-expanded="false" aria-controls="footer-links-1">Your Brand</button></h2>
+          <ul id="footer-links-1">
+            <li><a href="our-story.html">Our Story</a></li>
+            <li><a href="factory.html">Our Factory</a></li>
+            <li><a href="#">CA Transparency</a></li>
+            <li><a href="hair-extensions-101.html">Hair Extensions 101</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Need Help?">
+          <h2><button type="button" aria-expanded="false" aria-controls="footer-links-2">Need Help?</button></h2>
+          <ul id="footer-links-2">
+            <li><a href="#">My Account</a></li>
+            <li><a href="faq.html">Help &amp; Support</a></li>
+            <li><a href="#">Help Me Choose (Quiz)</a></li>
+            <li><a href="return-policy.html">Exchanges, Returns &amp; Refunds</a></li>
+            <li><a href="#">Order Status</a></li>
+            <li><a href="payments-pricing.html">Payments &amp; Pricing</a></li>
+            <li><a href="#">Current Promotions</a></li>
+            <li><a href="shipping-delivery.html">Shipping &amp; Delivery</a></li>
+            <li><a href="text-a-stylist.html">Text a Hair Stylist</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Why Your Brand">
+          <h2><button type="button" aria-expanded="false" aria-controls="footer-links-3">Why Your Brand</button></h2>
+          <ul id="footer-links-3">
+            <li><a href="our-story.html">Why Your Brand?</a></li>
+            <li><a href="remy-clip-ins.html">100% Remy Hair</a></li>
+            <li><a href="shipping-delivery.html">Shipping Worldwide</a></li>
+            <li><a href="blog.html">Helpful Hair Tutorials</a></li>
+            <li><a href="#">Give $25, Get $25</a></li>
+            <li><a href="#">Hair Recycling Program</a></li>
+          </ul>
+        </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <ul class="footer__social">
+        <li><a href="https://www.facebook.com/shopify" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 22v-8.5h2.9l.5-3.6H14V7.8c0-1 .4-1.7 1.8-1.7h1.7V2.9C17 2.8 16 2.7 15 2.7c-2.8 0-4.6 1.6-4.6 4.6v2.6H7.3v3.6h3.1V22z"/></svg></a></li>
+        <li><a href="https://www.instagram.com/shopify" aria-label="Instagram"><svg class="is-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5"/><circle cx="12" cy="12" r="4.2"/><path d="M17 7h.01"/></svg></a></li>
+        <li><a href="https://www.youtube.com/shopify" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 4h16a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zm5.5 4.5v7l6.5-3.5z"/></svg></a></li>
+        <li><a href="https://www.tiktok.com/@shopify" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2.5h3.3c.3 2.4 1.7 4 4.2 4.2v3.3c-1.6 0-3-.5-4.2-1.3v6.6a6 6 0 1 1-6-6h.8v3.5a2.6 2.6 0 1 0 1.9 2.5z"/></svg></a></li>
+      </ul>
+
+      <div class="footer__country">
+        <svg class="flag" viewBox="0 0 38 26" aria-hidden="true"><path fill="#fff" d="M0 0h38v26H0z"/><path stroke="#b22234" stroke-width="2" d="M0 1h38M0 5h38M0 9h38M0 13h38M0 17h38M0 21h38M0 25h38"/><path fill="#3c3b6e" d="M0 0h17v14H0z"/></svg>
+        <label class="visually-hidden" for="country">Country and currency</label>
+        <select id="country"><option>United States (USD $)</option><option>United Kingdom (GBP &pound;)</option><option>Canada (CAD $)</option></select>
+      </div>
+
+      <p>Copyright &copy; <span data-year>2026</span>, Your Brand. All Rights Reserved.</p>
+      <ul class="footer__policies">
+        <li><a href="#">Privacy Policy</a></li><li><a href="#">Cookie Policy</a></li><li><a href="#">Terms and Conditions</a></li><li><a href="#">California Supply Chain Transparency Act</a></li><li><a href="#">Accessibility</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ========== SEARCH DRAWER ========== -->
+  <dialog class="drawer drawer--search" id="search-drawer" aria-label="Search">
+    <button class="drawer__close" type="button" data-close aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <!-- Opens search.html?q=... -->
+    <form class="search" role="search" action="search.html" method="get">
+      <button type="submit" aria-label="Search"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.2" cy="7.2" r="5.4"/><path d="m11.2 11.2 5.3 5.3"/></svg></button>
+      <label class="visually-hidden" for="search-input">Search products</label>
+      <input id="search-input" type="search" name="q" placeholder="Search Hair Extensions/Accessories" autocomplete="off" required>
+    </form>
+  </dialog>
+
+  <!-- ========== BAG DRAWER ========== -->
+  <dialog class="drawer drawer--bag" id="bag-drawer" aria-labelledby="bag-title">
+    <div class="bag__scroll">
+      <h2 id="bag-title">My Bag</h2>
+      <button class="drawer__close" type="button" data-close aria-label="Close bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <ul class="bag__items"></ul>
+      <p class="bag__empty">Your bag is empty. <a href="collection.html">Shop hair extensions</a></p>
+          <section class="bag__row" aria-labelledby="bag-row-1">
+            <h3 id="bag-row-1">You May Also Like</h3>
+            <div class="swiper bag__slider">
+              <div class="swiper-wrapper">
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-neutral-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Neutral Brown Clip-Ins (180g)</a></h4>
+                <p>$315.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Neutral Brown Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-dark-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Dark Brown Clip-Ins (180g)</a></h4>
+                <p>$315.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Dark Brown Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-bronde-balayage.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Bronde Balayage Clip-Ins (180g)</a></h4>
+                <p>$360.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Bronde Balayage Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-mocha-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Mocha Brown Clip-Ins (180g)</a></h4>
+                <p>$315.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Mocha Brown Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-cream-blonde.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Dimensional Cream Blonde Clip-Ins (180g)</a></h4>
+                <p>$360.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Dimensional Cream Blonde Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/swatch-chocolate-brown.webp" width="510" height="680" alt="" loading="lazy"></a>
+                <h4><a href="product.html">20&quot; Seamless Chocolate Brown Clip-Ins (180g)</a></h4>
+                <p>$315.00</p>
+                <button type="button" data-add aria-label="Add to cart: 20&quot; Seamless Chocolate Brown Clip-Ins (180g)">Add To Cart</button>
+              </article>
+              </div>
+              <div class="swiper-scrollbar bag__scrollbar"></div>
+            </div>
+          </section>
+          <section class="bag__row" aria-labelledby="bag-row-2">
+            <h3 id="bag-row-2">Pairs With</h3>
+            <div class="swiper bag__slider">
+              <div class="swiper-wrapper">
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-bag.webp" width="340" height="450" alt="" loading="lazy"></a>
+                <h4><a href="product.html">Hair Extension Carrier</a></h4>
+                <p>$35.00</p>
+                <button type="button" data-add aria-label="Add to cart: Hair Extension Carrier">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-brush.webp" width="340" height="450" alt="" loading="lazy"></a>
+                <h4><a href="product.html">Detangling Brush</a></h4>
+                <p>$25.00</p>
+                <button type="button" data-add aria-label="Add to cart: Detangling Brush">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-ties.webp" width="340" height="450" alt="" loading="lazy"></a>
+                <h4><a href="product.html">Hair Ties, Set of 3</a></h4>
+                <p>$12.00</p>
+                <button type="button" data-add aria-label="Add to cart: Hair Ties, Set of 3">Add To Cart</button>
+              </article>
+              <article class="swiper-slide bag-pick" data-item>
+                <a href="product.html" tabindex="-1" aria-hidden="true"><img src="assets/images/accessory-wood.webp" width="340" height="450" alt="" loading="lazy"></a>
+                <h4><a href="product.html">Wooden Brush</a></h4>
+                <p>$30.00</p>
+                <button type="button" data-add aria-label="Add to cart: Wooden Brush">Add To Cart</button>
+              </article>
+              </div>
+              <div class="swiper-scrollbar bag__scrollbar"></div>
+            </div>
+          </section>
+    </div>
+
+    <div class="bag__footer">
+      <!-- Optional paid extra. It is off until the customer turns it on; data-price is the cost in dollars. -->
+      <label class="protection">
+        <svg viewBox="0 0 50 56" aria-hidden="true"><path fill="#2a3349" d="M25 0 50 8v24c0 12-11 19-25 24C11 51 0 44 0 32V8z"/><path fill="none" stroke="#fff" stroke-width="5" d="m14 28 8 8 15-17"/></svg>
+        <span class="protection__copy"><strong>Shipping Protection</strong><span>Protection against loss, theft, or damage in transit.</span></span>
+        <span class="protection__side"><span>$6.20</span><input type="checkbox" role="switch" data-protection data-price="6.20" aria-label="Add shipping protection for $6.20"></span>
+      </label>
+      <a class="protection__terms" href="#">Terms and Conditions</a>
+      <p class="bag__total" role="status"><span>Subtotal</span> <span data-subtotal>$0.00</span></p>
+      <div class="bag__buttons"><a href="cart.html">View Bag</a><a href="#">Checkout</a></div>
+    </div>
+  </dialog>
+
+  <!-- ========== FLOATING SIDE TAB ========== -->
+  <button class="side-tab" type="button" aria-expanded="false" aria-controls="stylist-card">Text a Hair Stylist</button>
+  <!-- Opens from the tab. data-auto opens it once per visit on larger screens; remove data-auto to stop that. -->
+  <section class="stylist-card" id="stylist-card" aria-labelledby="stylist-title" data-auto hidden>
+    <button class="stylist-card__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <h2 id="stylist-title">Find what&rsquo;s right for you</h2>
+    <p>Text one of our hair stylists for personalized recommendations.</p>
+    <div><button class="stylist-card__later" type="button">Not Now</button><a href="text-a-stylist.html">Get Started</a></div>
+  </section>
+
+  <!-- ========== HELP BUTTON ========== -->
+  <a class="help-button" href="contact.html" aria-label="Get help">?</a>
+
+  <script src="assets/vendor/swiper-bundle.min.js"></script>
+  <script src="assets/js/bag.js"></script>
+  <script src="assets/js/script.js"></script>
+  <script src="assets/js/blog.js"></script>
+</body>
+</html>

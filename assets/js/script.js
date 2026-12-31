@@ -239,6 +239,8 @@
   var menuToggle = document.querySelector(".header__toggle");
   var nav = document.getElementById("site-nav");
 
+  if (!header || !nav) return; // gift card and password pages have no menu
+
   function setMenu(open) {
     if (open) header.scrollIntoView();
     body.classList.toggle("menu-open", open);
